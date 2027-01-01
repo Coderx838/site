@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title?: string;
@@ -28,6 +29,7 @@ const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || '';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <Analytics />
 
     <!-- Open-licensed Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
