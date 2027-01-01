@@ -211,19 +211,19 @@ export default function ProjectsBoard({ projects, meta }: Props) {
                 &ldquo;{meta.quip || 'nap mode until you tag a repo lol'}&rdquo;
               </p>
               <p className="opacity-85 leading-relaxed">
-                updater-kun wakes up every 6h on github actions, checks{' '}
+                updater-kun is my little bot that does the boring part for me. every 6h it wakes up on github actions, snoops around{' '}
                 <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 bg-black/10 dark:bg-white/10">
                   @{meta.username || 'Coderx838'}
                 </code>{' '}
-                for repos with topic{' '}
+                for repos tagged with the{' '}
                 <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 bg-[var(--pastel-yellow)] text-[#221d1a]">
                   {meta.marker || 'updater-kun'}
                 </code>{' '}
-                or{' '}
+                topic or{' '}
                 <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 bg-[var(--pastel-yellow)] text-[#221d1a]">
                   #{meta.marker || 'updater-kun'}
                 </code>{' '}
-                in the description, steals the readme info, and commits it straight here.
+                in the description, steals the readme details, and commits the list right here. i get a project board without lifting a finger, it gets to feel important.
               </p>
               <p className="font-[var(--font-mono)] text-xs opacity-70 pt-1">
                 matched repos: {meta.matchedMarkerRepos ?? 0} · showing: {projects.length}
