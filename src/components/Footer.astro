@@ -102,28 +102,34 @@ import profile from '../data/profile.json';
 
       <!-- Bottom copyright strip -->
       <div
-        class="mt-8 pt-5 flex items-center justify-center gap-2.5"
+        class="mt-8 pt-5 flex items-center justify-center gap-3"
         style="border-top: 2px dashed rgba(255, 246, 235, 0.22);"
       >
-        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-60 shrink-0" fill="none" aria-hidden="true">
-          <path
-            d="M12 3 C12.6 8, 13.2 10.5, 18 11 C13.4 12, 12.7 14, 12 21 C11.3 14.4, 10.4 12.3, 6 11.2 C10.6 10.3, 11.4 8, 12 3 Z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <p class="font-[var(--font-hand)] text-sm sm:text-base font-bold opacity-80 -rotate-1 tracking-wide">
-          &copy; {new Date().getFullYear()} Coderx ({profile.hackClubHandle})
-        </p>
-        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-60 shrink-0 -scale-x-100" fill="none" aria-hidden="true">
-          <path
-            d="M12 3 C12.6 8, 13.2 10.5, 18 11 C13.4 12, 12.7 14, 12 21 C11.3 14.4, 10.4 12.3, 6 11.2 C10.6 10.3, 11.4 8, 12 3 Z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <img
+          src="/doodles/rocket.png"
+          alt=""
+          class="w-9 h-9 object-contain shrink-0 opacity-85 -rotate-12"
+          aria-hidden="true"
+        />
+        <div class="relative inline-block">
+          <p class="font-[var(--font-hand)] text-sm sm:text-base font-bold opacity-85 -rotate-1 tracking-wide">
+            &copy; {new Date().getFullYear()} Coderx ({profile.hackClubHandle})
+          </p>
+          <svg
+            viewBox="0 0 240 10"
+            class="absolute -bottom-2.5 left-0 w-full h-2 opacity-55"
+            fill="none"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 6 Q 22 1.5 41 5.5 Q 62 9.5 83 5 Q 104 1 125 6 Q 146 9.5 167 5 Q 188 1.5 209 6 Q 224 8.5 237 4.5"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
       </div>
     </div>
   </footer>
