@@ -4,7 +4,7 @@ import profile from '../data/profile.json';
 ---
 
 <div class="relative mt-20">
-  <!-- Torn paper / rock-strata divider inspired by hackclub/stickers-v3 -->
+  <!-- Torn paper edge -->
   <div
     class="w-full h-20 -mb-px pointer-events-none"
     style="background: url('/assets/edge.svg') 50% 0 / auto 100% repeat-x;"
@@ -12,78 +12,91 @@ import profile from '../data/profile.json';
   ></div>
 
   <footer
-    class="w-full pt-10 pb-12 px-6"
+    class="w-full pt-8 pb-12 px-4 sm:px-6 relative overflow-hidden"
     style="background: var(--footer-bg); color: var(--footer-fg);"
   >
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-      <!-- Left: identity -->
-      <div class="space-y-3">
-        <div class="flex items-center gap-3">
-          <img src="/doodles/waving.svg" alt="Orpheus waving" class="w-14 h-14 object-contain" />
+    <!-- Rough hand-drawn footer container -->
+    <div
+      class="sketch-card sk-var-2 max-w-6xl mx-auto p-6 sm:p-8"
+      style="--sk-bg: rgba(255,255,255,0.03); --sk-color: rgba(255,246,235,0.48); --sk-shadow: 6px 6px 0 rgba(0,0,0,0.6);"
+    >
+      <div class="tape -top-3 left-10" style="transform: rotate(-4deg); opacity: 0.55;"></div>
+      <div class="tape -top-3 right-12 hidden sm:block" style="transform: rotate(5deg); opacity: 0.45;"></div>
+
+      <!-- Hand-drawn squiggle line across top inside -->
+      <svg viewBox="0 0 1200 28" class="w-full h-5 opacity-35 pencil-stroke mb-6" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 14 Q 25 5, 50 14 T 100 14 T 150 14 T 200 14 T 250 14 T 300 14 T 350 14 T 400 14 T 450 14 T 500 14 T 550 14 T 600 14 T 650 14 T 700 14 T 750 14 T 800 14 T 850 14 T 900 14 T 950 14 T 1000 14 T 1050 14 T 1100 14 T 1150 14 T 1200 14"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <!-- Left: brand + doodle -->
+        <div class="flex items-center gap-3.5">
+          <img src="/assets/coderx-logo.svg" alt="Coderx logo" class="w-12 h-12 object-contain -rotate-6 sticker-img" />
           <div>
             <p class="font-[var(--font-hand)] text-2xl font-extrabold leading-none">
-              Coderx<span class="text-[var(--red)]">.</span>
+              coderx<span class="text-[var(--red)]">.</span>
             </p>
             <p class="font-[var(--font-mono)] text-xs opacity-70 mt-1">
               {profile.age} · {profile.location} ({profile.timezoneLabel})
             </p>
           </div>
+          <img src="/doodles/waving.svg" alt="Orpheus waving" class="w-12 h-12 object-contain ml-auto md:ml-1" />
         </div>
-        <p class="text-sm opacity-75 max-w-xs leading-relaxed">
-          Rough sketchbook corner on the internet. Built with Astro, React islands, Tailwind v4, and way too much sticker glue.
-        </p>
-      </div>
 
-      <!-- Center: links + reserved Hack Club Webring slot -->
-      <div class="space-y-4">
-        <div>
-          <h3 class="font-[var(--font-mono)] text-xs font-bold uppercase tracking-widest opacity-60 mb-2">
-            Links
-          </h3>
-          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-[var(--font-mono)]">
-            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--orange)] underline underline-offset-4">
-              GitHub
-            </a>
-            <a href={profile.discordUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--orange)] underline underline-offset-4">
-              Discord
-            </a>
-            <a href="/blog" class="hover:text-[var(--orange)] underline underline-offset-4">
-              Blog
-            </a>
-            <a href="/#mailbox" class="hover:text-[var(--orange)] underline underline-offset-4">
-              Mailbox
-            </a>
+        <!-- Center: hand-drawn links + webring slot -->
+        <div class="space-y-4">
+          <div>
+            <h3 class="font-[var(--font-hand)] text-sm font-bold opacity-75 mb-2">
+              go somewhere else:
+            </h3>
+            <div class="flex flex-wrap gap-2 text-xs font-[var(--font-mono)]">
+              <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="sketch-pill px-3 py-1 hover:text-[var(--orange)]" style="--sk-bg: rgba(255,255,255,0.06); --sk-color: rgba(255,246,235,0.55);">
+                github
+              </a>
+              <a href={profile.discordUrl} target="_blank" rel="noopener noreferrer" class="sketch-pill px-3 py-1 hover:text-[var(--orange)]" style="--sk-bg: rgba(255,255,255,0.06); --sk-color: rgba(255,246,235,0.55);">
+                discord
+              </a>
+              <a href="/blog" class="sketch-pill px-3 py-1 hover:text-[var(--orange)]" style="--sk-bg: rgba(255,255,255,0.06); --sk-color: rgba(255,246,235,0.55);">
+                yaps
+              </a>
+              <a href="/#mailbox" class="sketch-pill px-3 py-1 hover:text-[var(--orange)]" style="--sk-bg: rgba(255,255,255,0.06); --sk-color: rgba(255,246,235,0.55);">
+                mailbox
+              </a>
+            </div>
+          </div>
+
+          <!-- Hack Club Webring slot (uncomment when added to hackclub/webring) -->
+          <div
+            id="webring-slot"
+            class="sketch-card-sm sk-dashed sk-var-3 p-3 text-xs font-[var(--font-mono)]"
+            style="--sk-bg: rgba(255,255,255,0.04); --sk-color: rgba(255,246,235,0.38); --sk-shadow: none;"
+          >
+            <p class="opacity-70">
+              webring wheel goes here later when i actually open that PR.
+            </p>
+            <!--
+            <div id="webring-wrapper" class="flex items-center gap-3 mt-2">
+              <a href="https://webring.hackclub.com/" id="previousBtn" class="webring-anchor" title="Previous">‹</a>
+              <a href="https://webring.hackclub.com/" class="webring-logo" title="Hack Club Webring" aria-label="Hack Club Webring"></a>
+              <a href="https://webring.hackclub.com/" id="nextBtn" class="webring-anchor" title="Next">›</a>
+              <script src="https://webring.hackclub.com/public/embed.min.js"></script>
+            </div>
+            -->
           </div>
         </div>
 
-        <!-- Hack Club Webring Slot (uncomment once your PR to hackclub/webring is merged!) -->
-        <div
-          id="webring-slot"
-          class="p-3 rounded-xl border-2 border-dashed border-white/25 bg-white/5 text-xs font-[var(--font-mono)]"
-        >
-          <p class="opacity-70">
-            Hack Club Webring slot ready — uncomment the embed in <code class="text-[var(--orange)]">Footer.astro</code> when you join!
+        <!-- Right: visitor stamp -->
+        <div class="space-y-3 md:text-right flex flex-col md:items-end">
+          <VisitorCounter client:load />
+          <p class="text-xs opacity-50 font-[var(--font-mono)]">
+            &copy; {new Date().getFullYear()} Coderx ({profile.hackClubHandle})
           </p>
-          <!--
-          <div id="webring-wrapper" class="flex items-center gap-3 mt-2">
-            <a href="https://webring.hackclub.com/" id="previousBtn" class="webring-anchor" title="Previous">‹</a>
-            <a href="https://webring.hackclub.com/" class="webring-logo" title="Hack Club Webring" aria-label="Hack Club Webring"></a>
-            <a href="https://webring.hackclub.com/" id="nextBtn" class="webring-anchor" title="Next">›</a>
-            <script src="https://webring.hackclub.com/public/embed.min.js"></script>
-          </div>
-          -->
         </div>
-      </div>
-
-      <!-- Right: telemetry hit counter + signoff -->
-      <div class="space-y-4 md:text-right flex flex-col md:items-end">
-        <VisitorCounter client:load />
-        <p class="font-[var(--font-mono)] text-xs opacity-65">
-          started 27 Sep 2026 · back 1 Jan 2027
-        </p>
-        <p class="text-xs opacity-50">
-          &copy; {new Date().getFullYear()} Coderx ({profile.hackClubHandle}) · Sticker &amp; doodle credits to be added by owner.
-        </p>
       </div>
     </div>
   </footer>

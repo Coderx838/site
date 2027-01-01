@@ -15,7 +15,6 @@ const WALL_STICKERS = [
   { id: 'star', name: 'Jamming Star', src: '/stickers/stardance-jamming-star.webp', holo: true, rotate: 4 },
 ];
 
-// Lightweight WebGL page-curl preview adapted from hackclub/stickers-v3/shaders.js
 const VERT = `
   precision highp float;
   attribute vec2 p;
@@ -164,17 +163,18 @@ export default function PeelableStickerShowcase() {
   }, [active]);
 
   return (
-    <div className="sketch-card p-6 sm:p-8 bg-[var(--paper-bright)]">
+    <div className="sketch-card sk-var-3 sk-bg-paper p-6 sm:p-8 relative" style={{ transform: 'rotate(0.5deg)' }}>
+      <div className="tape -top-3 right-12" style={{ transform: 'rotate(5deg)' }} />
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-8 items-center">
         <div>
-          <span className="inline-block font-[var(--font-mono)] text-xs font-bold uppercase px-3 py-1 rounded-full border-2 border-[var(--border-ink)] bg-[var(--pastel-pink)] text-[#242126] dark:text-[#fff6eb] mb-3">
-            Sticker Stash · Hack Club Edition
+          <span className="sketch-pill sk-bg-pink inline-block font-[var(--font-mono)] text-xs font-bold uppercase px-3 py-1 text-[#242126] dark:text-[#fff6eb] mb-3 -rotate-1">
+            sticker pile
           </span>
           <h2 className="font-[var(--font-display)] text-3xl sm:text-4xl font-extrabold leading-tight">
-            Peel a Sticker!
+            peel em lol
           </h2>
           <p className="text-sm opacity-80 mt-2 max-w-xl">
-            Pick one from the sheet and slide to peel it back with a real WebGL page-curl shader (holo shimmer included on shiny ones).
+            click a sticker and slide to curl it off the page. the shiny ones have holo glitter because why not.
           </p>
 
           <div className="grid grid-cols-4 sm:grid-cols-6 gap-3 mt-6">
@@ -184,10 +184,8 @@ export default function PeelableStickerShowcase() {
                 type="button"
                 onClick={() => setActive(s)}
                 title={s.name}
-                className={`p-2 rounded-xl border-2 transition-all cursor-pointer ${
-                  active.id === s.id
-                    ? 'border-[var(--red)] bg-[var(--pastel-yellow)]/60 scale-110 shadow'
-                    : 'border-transparent hover:border-[var(--border-ink)]/40 hover:bg-black/5 dark:hover:bg-white/5'
+                className={`p-2 transition-all cursor-pointer ${
+                  active.id === s.id ? 'sketch-card-sm sk-bg-yellow scale-110' : 'hover:scale-105'
                 }`}
                 style={{ transform: active.id === s.id ? 'rotate(0deg) scale(1.08)' : `rotate(${s.rotate}deg)` }}
               >
@@ -197,8 +195,7 @@ export default function PeelableStickerShowcase() {
           </div>
         </div>
 
-        {/* Interactive peel bench */}
-        <div className="flex flex-col items-center gap-3 p-4 rounded-2xl border-2 border-dashed border-[var(--border-ink)]/40 bg-[var(--card)]">
+        <div className="sketch-card-sm sk-var-4 sk-bg-card sk-dashed flex flex-col items-center gap-3 p-4">
           <canvas
             ref={canvasRef}
             width={280}
@@ -218,16 +215,6 @@ export default function PeelableStickerShowcase() {
               <span>{active.name}</span>
               <span className="opacity-65">{Math.round(curl * 100)}%</span>
             </div>
-            <input
-              type="range"
-              min={0}
-              max={0.85}
-              step={0.01}
-              value={curl}
-              onChange={(e) => setCurl(Number(e.target.value))}
-              aria-label="Peel sticker amount"
-              className="w-full accent-[var(--red)] cursor-pointer"
-            />
           </div>
         </div>
       </div>

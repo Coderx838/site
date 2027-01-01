@@ -7,8 +7,8 @@ import profile from '../data/profile.json';
   href={profile.playlistUrl}
   target="_blank"
   rel="noopener noreferrer"
-  class="music-widget sketch-card-sm relative flex items-center gap-4 p-4 bg-[var(--pastel-blue)] text-[#1f1c20] dark:bg-[#2a2a33] dark:text-[#fff6eb] transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 max-w-[300px] w-full group"
-  style="transform: rotate(3.5deg);"
+  class="music-widget sketch-card-sm sk-var-1 sk-bg-blue text-[#1f1c20] dark:sk-bg-dark dark:text-[#fff6eb] relative flex items-center gap-4 p-4 transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 max-w-[300px] w-full group"
+  style="transform: rotate(3.2deg);"
 >
   <div class="tape -top-3 right-6" style="transform: rotate(8deg);"></div>
 
@@ -27,7 +27,7 @@ import profile from '../data/profile.json';
   <div class="min-w-0 flex-1">
     <div class="flex items-center gap-1.5 font-[var(--font-mono)] text-[10px] font-bold uppercase tracking-wider opacity-70">
       <Headphones size={12} strokeWidth={2.5} />
-      <span>now spinning</span>
+      <span>on repeat</span>
     </div>
     <p class="font-[var(--font-display)] font-extrabold text-base leading-tight truncate mt-0.5">
       {profile.playlistTitle}

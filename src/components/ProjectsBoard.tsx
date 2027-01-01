@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Code2, ExternalLink, LayoutGrid, Pin, RefreshCw, Search, Star, X } from 'lucide-react';
+import { Check, Code2, Copy, ExternalLink, LayoutGrid, Pin, RefreshCw, Search, Star, X } from 'lucide-react';
 
 export interface Project {
   id: string;
@@ -25,8 +25,8 @@ export interface UpdaterMeta {
   username?: string;
   marker?: string;
   mode?: string;
-  lastSyncedAt?: string;
-  lastCheckedAt?: string;
+  lastSyncedAt?: string | null;
+  lastCheckedAt?: string | null;
   totalReposScanned?: number;
   projectCount?: number;
   matchedMarkerRepos?: number;
@@ -38,12 +38,12 @@ interface Props {
   meta: UpdaterMeta;
 }
 
-const LANG_COLORS: Record<string, string> = {
-  JavaScript: 'var(--pastel-yellow)',
-  TypeScript: 'var(--pastel-blue)',
-  Python: 'var(--pastel-green)',
-  Go: 'var(--pastel-blue)',
-  Misc: 'var(--pastel-pink)',
+const LANG_BG_CLASS: Record<string, string> = {
+  JavaScript: 'sk-bg-yellow',
+  TypeScript: 'sk-bg-blue',
+  Python: 'sk-bg-green',
+  Go: 'sk-bg-blue',
+  Misc: 'sk-bg-pink',
 };
 
 const BOARD_POSITIONS = [
@@ -61,8 +61,8 @@ export default function ProjectsBoard({ projects, meta }: Props) {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<Project | null>(null);
   const [showUpdaterInfo, setShowUpdaterInfo] = useState(false);
+  const [copiedTag, setCopiedTag] = useState(false);
 
-  // Draggable corkboard state
   const [dragPos, setDragPos] = useState<Record<string, { x: number; y: number }>>({});
   const [zMap, setZMap] = useState<Record<string, number>>({});
   const [draggingId, setDraggingId] = useState<string | null>(null);
@@ -84,9 +84,7 @@ export default function ProjectsBoard({ projects, meta }: Props) {
   const topTags = useMemo(() => {
     const counts = new Map<string, number>();
     for (const p of projects) {
-      for (const t of p.tags) {
-        counts.set(t, (counts.get(t) || 0) + 1);
-      }
+      for (const t of p.tags) counts.set(t, (counts.get(t) || 0) + 1);
     }
     return ['all', ...Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k]) => k)];
   }, [projects]);
@@ -108,7 +106,7 @@ export default function ProjectsBoard({ projects, meta }: Props) {
   const corkboardItems = useMemo(() => filtered.slice(0, 6), [filtered]);
 
   const lastSyncStr = useMemo(() => {
-    if (!meta.lastSyncedAt) return 'waiting';
+    if (!meta.lastSyncedAt) return 'waiting for markers';
     try {
       return new Intl.DateTimeFormat('en-IN', {
         timeZone: 'Asia/Kolkata',
@@ -121,6 +119,14 @@ export default function ProjectsBoard({ projects, meta }: Props) {
       return meta.lastSyncedAt.slice(0, 10);
     }
   }, [meta.lastSyncedAt]);
+
+  const copyMarker = async () => {
+    try {
+      await navigator.clipboard.writeText(`#${meta.marker || 'updater-kun'}`);
+      setCopiedTag(true);
+      window.setTimeout(() => setCopiedTag(false), 1600);
+    } catch {}
+  };
 
   const onBoardDown = (id: string, e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('a,button')) return;
@@ -149,15 +155,18 @@ export default function ProjectsBoard({ projects, meta }: Props) {
 
   return (
     <div className="space-y-6">
-      {/* Header row + Updater-Kun badge */}
+      {/* Header row */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border-2 border-[var(--border-ink)] bg-[var(--pastel-green)] text-[#1f1c20] dark:text-[#fff6eb] mb-3">
+          <span className="sketch-pill sk-bg-green inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-bold uppercase tracking-wider px-3.5 py-1 text-[#1f1c20] dark:text-[#fff6eb] mb-3 -rotate-1">
             <Pin size={13} strokeWidth={2.5} />
-            <span>Project Shelf · Auto-Synced</span>
-          </div>
+            <span>stuff i shipped</span>
+          </span>
           <h2 className="font-[var(--font-display)] text-4xl sm:text-5xl font-extrabold leading-tight">
-            Stuff I&apos;ve Built <span className="font-[var(--font-hand)] text-[var(--red)] text-3xl sm:text-4xl">({projects.length})</span>
+            projects board{' '}
+            <span className="font-[var(--font-hand)] text-[var(--red)] text-3xl sm:text-4xl">
+              ({projects.length})
+            </span>
           </h2>
         </div>
 
@@ -165,29 +174,29 @@ export default function ProjectsBoard({ projects, meta }: Props) {
         <button
           type="button"
           onClick={() => setShowUpdaterInfo((v) => !v)}
-          className="key-btn px-4 py-2.5 bg-[var(--card)] text-[var(--ink)] text-left self-start md:self-auto"
-          style={{ transform: 'rotate(1.5deg)' }}
+          className="key-btn px-4 py-2.5 text-left self-start md:self-auto"
+          style={{ transform: 'rotate(1.6deg)' }}
         >
           <RefreshCw size={16} className="text-[var(--red)] shrink-0" />
           <div className="leading-tight">
             <div className="font-[var(--font-mono)] text-[11px] font-bold">
-              UPDATER-KUN · {meta.mode === 'strict-marker' ? 'LIVE' : 'SEEDED'}
+              updater-kun · {projects.length === 0 ? 'sleeping' : 'awake'}
             </div>
             <div className="font-[var(--font-body)] text-[11px] opacity-70">
-              synced {lastSyncStr}
+              {lastSyncStr}
             </div>
           </div>
         </button>
       </div>
 
-      {/* Expandable Updater-Kun dossier */}
+      {/* Expandable Updater-Kun note */}
       {showUpdaterInfo && (
-        <div className="sketch-card-sm bg-[var(--paper-bright)] p-5 relative">
+        <div className="sketch-card-sm sk-var-4 sk-bg-paper p-5 relative">
           <button
             type="button"
             onClick={() => setShowUpdaterInfo(false)}
             aria-label="Close Updater-Kun status"
-            className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer"
+            className="absolute top-3 right-3 p-1.5 hover:opacity-60 cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -199,292 +208,322 @@ export default function ProjectsBoard({ projects, meta }: Props) {
             />
             <div className="space-y-1.5 text-sm">
               <p className="font-[var(--font-hand)] font-bold text-base">
-                &ldquo;{meta.quip || 'Ready to pin new builds onto the desk!'}&rdquo;
+                &ldquo;{meta.quip || 'nap mode until you tag a repo lol'}&rdquo;
               </p>
-              <p className="opacity-80">
-                <strong>Updater-Kun</strong> runs on a 6-hour GitHub Actions cron, scans{' '}
-                <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">
+              <p className="opacity-85 leading-relaxed">
+                updater-kun wakes up every 6h on github actions, checks{' '}
+                <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 bg-black/10 dark:bg-white/10">
                   @{meta.username || 'Coderx838'}
                 </code>{' '}
                 for repos with topic{' '}
-                <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 rounded bg-[var(--pastel-yellow)] text-[#221d1a]">
+                <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 bg-[var(--pastel-yellow)] text-[#221d1a]">
                   {meta.marker || 'updater-kun'}
                 </code>{' '}
                 or{' '}
-                <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 rounded bg-[var(--pastel-yellow)] text-[#221d1a]">
+                <code className="font-[var(--font-mono)] text-xs px-1.5 py-0.5 bg-[var(--pastel-yellow)] text-[#221d1a]">
                   #{meta.marker || 'updater-kun'}
                 </code>{' '}
-                in the description, reads their README, and commits the updated{' '}
-                <code className="font-[var(--font-mono)] text-xs">src/data/projects.json</code>.
+                in the description, steals the readme info, and commits it straight here.
               </p>
               <p className="font-[var(--font-mono)] text-xs opacity-70 pt-1">
-                scanned: {meta.totalReposScanned ?? projects.length} repos · marker matches:{' '}
-                {meta.matchedMarkerRepos ?? 0} · currently displaying: {projects.length}
+                matched repos: {meta.matchedMarkerRepos ?? 0} · showing: {projects.length}
               </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* Controls: Search + Tags + View switch */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2">
-          {topTags.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTag(t)}
-              className={`px-3 py-1.5 rounded-full font-[var(--font-mono)] text-xs font-bold border-2 border-[var(--border-ink)] transition-transform cursor-pointer ${
-                tag === t
-                  ? 'bg-[var(--ink)] text-[var(--paper)] -translate-y-0.5'
-                  : 'bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--pastel-yellow)] dark:hover:bg-[var(--card-hover)]'
-              }`}
-            >
-              {t === 'all' ? 'ALL' : `#${t}`}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="relative">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 opacity-55" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="search builds..."
-              className="pl-9 pr-3 py-2 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--card)] text-sm font-[var(--font-mono)] w-48 sm:w-56"
-            />
-          </div>
-
-          <div className="hidden md:flex items-center border-2 border-[var(--border-ink)] rounded-xl overflow-hidden bg-[var(--card)]">
-            <button
-              type="button"
-              onClick={() => setView('grid')}
-              aria-pressed={view === 'grid'}
-              className={`px-3 py-2 flex items-center gap-1.5 text-xs font-[var(--font-mono)] font-bold cursor-pointer ${
-                view === 'grid' ? 'bg-[var(--red)] text-white' : 'hover:bg-black/5 dark:hover:bg-white/10'
-              }`}
-            >
-              <LayoutGrid size={14} /> SHELF
-            </button>
-            <button
-              type="button"
-              onClick={() => setView('corkboard')}
-              aria-pressed={view === 'corkboard'}
-              className={`px-3 py-2 flex items-center gap-1.5 text-xs font-[var(--font-mono)] font-bold cursor-pointer ${
-                view === 'corkboard' ? 'bg-[var(--red)] text-white' : 'hover:bg-black/5 dark:hover:bg-white/10'
-              }`}
-            >
-              <Pin size={14} /> BOARD
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Corkboard drag view (desktop inspired by itsketangupta's #canvas) */}
-      {view === 'corkboard' ? (
+      {/* EMPTY STATE — shown until Updater-Kun picks up marked repos */}
+      {projects.length === 0 ? (
         <div
-          className="hidden md:block relative w-full h-[640px] rounded-2xl corkboard-surface overflow-hidden"
-          style={{
-            border: '12px solid var(--cork-frame)',
-            boxShadow: 'var(--shadow-hard)',
-          }}
+          className="sketch-card sk-var-1 sk-bg-paper sk-dashed p-8 sm:p-12 text-center relative"
+          style={{ transform: 'rotate(-0.6deg)' }}
         >
-          <span className="absolute bottom-3 right-4 font-[var(--font-hand)] text-xs text-white/80 bg-black/30 px-2.5 py-1 rounded-full pointer-events-none">
-            drag pinned polaroids around · click to inspect
-          </span>
+          <div className="tape -top-3 left-1/2 -translate-x-1/2" />
+          <img
+            src="/doodles/sleep.png"
+            alt="Sleeping dino waiting for Updater-Kun"
+            className="w-28 sm:w-36 h-auto mx-auto mb-4 float-gentle"
+            style={{ '--r': '-3deg' } as React.CSSProperties}
+          />
+          <h3 className="font-[var(--font-display)] text-2xl sm:text-3xl font-extrabold">
+            board is empty rn <span className="font-[var(--font-hand)] text-[var(--red)]">(－_－) zzZ</span>
+          </h3>
+          <p className="mt-2 max-w-lg mx-auto text-sm sm:text-base opacity-80 leading-relaxed">
+            kept it blank on purpose until updater-kun fetches my actual marked repos from github. once i stop being lazy and drop{' '}
+            <code className="font-[var(--font-mono)] text-xs font-bold px-1.5 py-0.5 bg-[var(--pastel-yellow)] text-[#221d1a]">
+              #updater-kun
+            </code>{' '}
+            on em, they pop up here automatically.
+          </p>
 
-          {corkboardItems.map((p, idx) => {
-            const base = BOARD_POSITIONS[idx % BOARD_POSITIONS.length];
-            const off = dragPos[p.id] || { x: 0, y: 0 };
-            const isDragging = draggingId === p.id;
-            return (
-              <div
-                key={p.id}
-                onPointerDown={(e) => onBoardDown(p.id, e)}
-                onPointerMove={onBoardMove}
-                onPointerUp={onBoardUp}
-                onPointerCancel={onBoardUp}
-                onClick={() => {
-                  if (!movedRef.current) setSelected(p);
-                }}
-                className="absolute w-[250px] bg-[var(--card)] border-[3px] border-[var(--border-ink)] rounded-xl p-3.5 select-none touch-none"
-                style={{
-                  left: `${base.x}%`,
-                  top: `${base.y}%`,
-                  zIndex: zMap[p.id] || idx + 1,
-                  cursor: isDragging ? 'grabbing' : 'grab',
-                  boxShadow: isDragging
-                    ? '10px 14px 0px rgba(0,0,0,0.45)'
-                    : '5px 5px 0px rgba(0,0,0,0.42)',
-                  transform: `translate(${off.x}px, ${off.y}px) rotate(${isDragging ? base.r + 3 : base.r}deg) scale(${isDragging ? 1.05 : 1})`,
-                  transition: isDragging ? 'none' : 'box-shadow 150ms ease, transform 150ms ease',
-                }}
-              >
-                {/* Thumbtack pin */}
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[var(--red)] border-2 border-[#1c191e] shadow"
-                />
-                {p.cover ? (
-                  <div className="h-28 w-full rounded-lg overflow-hidden border-2 border-[var(--border-subtle)] mb-2.5 bg-black/5">
-                    <img src={p.cover} alt="" className="w-full h-full object-cover" loading="lazy" />
-                  </div>
-                ) : (
-                  <div
-                    className="h-20 w-full rounded-lg border-2 border-[var(--border-subtle)] mb-2.5 flex items-center justify-center font-[var(--font-hand)] font-bold text-lg text-[#242126] dark:text-[#fff6eb]"
-                    style={{ background: LANG_COLORS[p.language] || 'var(--pastel-pink)' }}
-                  >
-                    {p.name}
-                  </div>
-                )}
-                <h3 className="font-[var(--font-display)] font-bold text-lg leading-tight truncate">
-                  {p.title}
-                </h3>
-                <p className="text-xs opacity-75 line-clamp-2 mt-1">{p.shortDescription}</p>
-                <div className="flex items-center justify-between mt-2.5 text-[11px] font-[var(--font-mono)] opacity-75">
-                  <span>{p.language}</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Star size={11} /> {p.stars}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={copyMarker}
+              className="key-btn key-btn-yellow px-4 py-2 text-xs font-[var(--font-mono)]"
+            >
+              {copiedTag ? <Check size={14} /> : <Copy size={14} />}
+              {copiedTag ? 'copied #updater-kun!' : 'copy #updater-kun'}
+            </button>
+            <a
+              href={`https://github.com/${meta.username || 'Coderx838'}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="key-btn key-btn-red px-4 py-2 text-xs font-[var(--font-mono)]"
+            >
+              <ExternalLink size={14} /> check my github anyway
+            </a>
+          </div>
         </div>
       ) : (
-        /* Sketchbook Shelf Grid */
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((p, idx) => {
-            const tilt = idx % 3 === 0 ? -1.1 : idx % 3 === 1 ? 0.9 : -0.5;
-            const badgeBg = LANG_COLORS[p.language] || 'var(--pastel-pink)';
-            return (
-              <article
-                key={p.id}
-                onClick={() => setSelected(p)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelected(p);
-                  }
-                }}
-                className="sketch-card relative p-5 flex flex-col justify-between gap-4 cursor-pointer transition-transform duration-200 hover:-translate-y-1.5 hover:rotate-0 group"
-                style={{ transform: `rotate(${tilt}deg)` }}
-              >
-                {p.featured && (
-                  <div className="tape -top-3 right-6" style={{ transform: 'rotate(6deg)' }} />
-                )}
+        <>
+          {/* Controls */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {topTags.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTag(t)}
+                  className={`sketch-pill px-3 py-1 font-[var(--font-mono)] text-xs font-bold cursor-pointer transition-transform ${
+                    tag === t
+                      ? 'sk-bg-ink text-[var(--paper)] -translate-y-0.5'
+                      : 'sk-bg-card text-[var(--ink)]'
+                  }`}
+                >
+                  {t === 'all' ? 'all' : `#${t}`}
+                </button>
+              ))}
+            </div>
 
-                <div>
-                  {p.cover ? (
-                    <div className="w-full h-36 rounded-xl overflow-hidden border-[2.5px] border-[var(--border-ink)] mb-4 bg-black/5">
-                      <img
-                        src={p.cover}
-                        alt={`${p.title} preview`}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      className="w-full h-24 rounded-xl border-[2.5px] border-[var(--border-ink)] mb-4 flex items-center justify-between px-4 text-[#242126] dark:text-[#fff6eb]"
-                      style={{ background: badgeBg }}
-                    >
-                      <span className="font-[var(--font-hand)] font-extrabold text-xl truncate">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <div className="relative">
+                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 opacity-55" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="find a repo..."
+                  className="sketch-input pl-9 pr-3 py-2 text-sm font-[var(--font-mono)] w-48 sm:w-56"
+                />
+              </div>
+
+              <div className="hidden md:flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setView('grid')}
+                  aria-pressed={view === 'grid'}
+                  className={`key-btn px-3 py-1.5 text-xs font-[var(--font-mono)] ${
+                    view === 'grid' ? 'key-btn-red' : ''
+                  }`}
+                >
+                  <LayoutGrid size={14} /> shelf
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setView('corkboard')}
+                  aria-pressed={view === 'corkboard'}
+                  className={`key-btn px-3 py-1.5 text-xs font-[var(--font-mono)] ${
+                    view === 'corkboard' ? 'key-btn-red' : ''
+                  }`}
+                >
+                  <Pin size={14} /> board
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {view === 'corkboard' ? (
+            <div
+              className="hidden md:block relative w-full h-[640px] corkboard-surface overflow-hidden"
+              style={{
+                border: '12px solid var(--cork-frame)',
+                borderRadius: '22px 180px 18px 200px / 180px 16px 200px 20px',
+                boxShadow: 'var(--shadow-hard)',
+              }}
+            >
+              <span className="absolute bottom-3 right-4 font-[var(--font-hand)] text-xs text-white/80 bg-black/35 px-2.5 py-1 rounded-full pointer-events-none">
+                drag em around · click to peek
+              </span>
+
+              {corkboardItems.map((p, idx) => {
+                const base = BOARD_POSITIONS[idx % BOARD_POSITIONS.length];
+                const off = dragPos[p.id] || { x: 0, y: 0 };
+                const isDragging = draggingId === p.id;
+                return (
+                  <div
+                    key={p.id}
+                    onPointerDown={(e) => onBoardDown(p.id, e)}
+                    onPointerMove={onBoardMove}
+                    onPointerUp={onBoardUp}
+                    onPointerCancel={onBoardUp}
+                    onClick={() => {
+                      if (!movedRef.current) setSelected(p);
+                    }}
+                    className={`sketch-card-sm sk-bg-card sk-var-${(idx % 4) + 1} absolute w-[250px] p-3.5 select-none touch-none`}
+                    style={{
+                      left: `${base.x}%`,
+                      top: `${base.y}%`,
+                      zIndex: zMap[p.id] || idx + 1,
+                      cursor: isDragging ? 'grabbing' : 'grab',
+                      transform: `translate(${off.x}px, ${off.y}px) rotate(${isDragging ? base.r + 3 : base.r}deg) scale(${isDragging ? 1.05 : 1})`,
+                      transition: isDragging ? 'none' : 'transform 150ms ease',
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[var(--red)] border-2 border-[#1c191e] shadow"
+                    />
+                    {p.cover ? (
+                      <div className="h-28 w-full overflow-hidden border-2 border-[var(--border-subtle)] mb-2.5 bg-black/5">
+                        <img src={p.cover} alt="" className="w-full h-full object-cover" loading="lazy" />
+                      </div>
+                    ) : (
+                      <div className={`sketch-card-sm ${LANG_BG_CLASS[p.language] || 'sk-bg-pink'} h-20 w-full mb-2.5 flex items-center justify-center font-[var(--font-hand)] font-bold text-lg text-[#242126] dark:text-[#fff6eb]`}>
                         {p.name}
-                      </span>
-                      <span className="font-[var(--font-mono)] text-xs font-bold px-2 py-0.5 rounded-full bg-white/60 dark:bg-black/30">
-                        {p.language}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-[var(--font-display)] text-xl font-extrabold leading-tight">
+                      </div>
+                    )}
+                    <h3 className="font-[var(--font-display)] font-bold text-lg leading-tight truncate">
                       {p.title}
                     </h3>
-                    {p.stars > 0 && (
-                      <span className="inline-flex items-center gap-1 font-[var(--font-mono)] text-xs font-bold shrink-0 px-2 py-0.5 rounded-full border-2 border-[var(--border-ink)] bg-[var(--pastel-yellow)] text-[#221d1a]">
-                        <Star size={12} fill="currentColor" /> {p.stars}
+                    <p className="text-xs opacity-75 line-clamp-2 mt-1">{p.shortDescription}</p>
+                    <div className="flex items-center justify-between mt-2.5 text-[11px] font-[var(--font-mono)] opacity-75">
+                      <span>{p.language}</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Star size={11} /> {p.stars}
                       </span>
-                    )}
+                    </div>
                   </div>
-
-                  <p className="text-sm opacity-80 mt-2 line-clamp-3 leading-relaxed">
-                    {p.shortDescription}
-                  </p>
-                </div>
-
-                <div className="space-y-3 pt-2 border-t-2 border-dashed border-[var(--border-subtle)]">
-                  <div className="flex flex-wrap gap-1.5">
+                );
+              })}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filtered.map((p, idx) => {
+                const tilt = idx % 3 === 0 ? -1.2 : idx % 3 === 1 ? 1.0 : -0.6;
+                return (
+                  <article
+                    key={p.id}
+                    onClick={() => setSelected(p)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelected(p);
+                      }
+                    }}
+                    className={`sketch-card sk-bg-card sk-var-${(idx % 4) + 1} p-5 flex flex-col justify-between gap-4 cursor-pointer transition-transform duration-200 hover:-translate-y-1.5 hover:rotate-0 group`}
+                    style={{ transform: `rotate(${tilt}deg)` }}
+                  >
                     {p.featured && (
-                      <span className="font-[var(--font-mono)] text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-[var(--red)] text-white">
-                        featured
-                      </span>
+                      <div className="tape -top-3 right-6" style={{ transform: 'rotate(6deg)' }} />
                     )}
-                    {p.archived && (
-                      <span className="font-[var(--font-mono)] text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border border-[var(--border-ink)] opacity-60">
-                        archived
-                      </span>
-                    )}
-                    {p.tags.slice(0, 3).map((t) => (
-                      <span
-                        key={t}
-                        className="font-[var(--font-mono)] text-[10px] font-bold px-2 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--paper-bright)]"
-                      >
-                        #{t}
-                      </span>
-                    ))}
-                  </div>
 
-                  <div className="flex items-center gap-3 text-xs font-[var(--font-mono)] font-bold">
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 hover:text-[var(--red-text)] underline underline-offset-2"
-                    >
-                      <Code2 size={13} /> code
-                    </a>
-                    {p.homepage && (
-                      <a
-                        href={p.homepage}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 hover:text-[var(--red-text)] underline underline-offset-2"
-                      >
-                        <ExternalLink size={13} /> live
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+                    <div>
+                      {p.cover ? (
+                        <div className="w-full h-36 overflow-hidden border-[2.5px] border-[var(--border-ink)] mb-4 bg-black/5">
+                          <img
+                            src={p.cover}
+                            alt={`${p.title} preview`}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className={`sketch-card-sm ${LANG_BG_CLASS[p.language] || 'sk-bg-pink'} w-full h-24 mb-4 flex items-center justify-between px-4 text-[#242126] dark:text-[#fff6eb]`}
+                        >
+                          <span className="font-[var(--font-hand)] font-extrabold text-xl truncate">
+                            {p.name}
+                          </span>
+                          <span className="font-[var(--font-mono)] text-xs font-bold px-2 py-0.5 bg-white/60 dark:bg-black/30">
+                            {p.language}
+                          </span>
+                        </div>
+                      )}
 
-      {filtered.length === 0 && (
-        <div className="sketch-card-sm p-10 text-center">
-          <p className="font-[var(--font-hand)] text-xl font-bold">
-            nothing matched that filter (｡•́︿•̀｡)
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setTag('all');
-              setQuery('');
-            }}
-            className="key-btn key-btn-red px-4 py-2 mt-4 text-sm"
-          >
-            reset filters
-          </button>
-        </div>
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-[var(--font-display)] text-xl font-extrabold leading-tight">
+                          {p.title}
+                        </h3>
+                        {p.stars > 0 && (
+                          <span className="sketch-pill sk-bg-yellow inline-flex items-center gap-1 font-[var(--font-mono)] text-xs font-bold shrink-0 px-2 py-0.5 text-[#221d1a]">
+                            <Star size={12} fill="currentColor" /> {p.stars}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-sm opacity-80 mt-2 line-clamp-3 leading-relaxed">
+                        {p.shortDescription}
+                      </p>
+                    </div>
+
+                    <div className="space-y-3 pt-2 border-t-2 border-dashed border-[var(--border-subtle)]">
+                      <div className="flex flex-wrap gap-1.5">
+                        {p.featured && (
+                          <span className="font-[var(--font-mono)] text-[10px] font-bold uppercase px-2 py-0.5 bg-[var(--red)] text-white">
+                            fav
+                          </span>
+                        )}
+                        {p.tags.slice(0, 3).map((t) => (
+                          <span
+                            key={t}
+                            className="font-[var(--font-mono)] text-[10px] font-bold px-2 py-0.5 border border-dashed border-[var(--border-subtle)]"
+                          >
+                            #{t}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-3 text-xs font-[var(--font-mono)] font-bold">
+                        <a
+                          href={p.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 hover:text-[var(--red-text)] underline underline-offset-2"
+                        >
+                          <Code2 size={13} /> code
+                        </a>
+                        {p.homepage && (
+                          <a
+                            href={p.homepage}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 hover:text-[var(--red-text)] underline underline-offset-2"
+                          >
+                            <ExternalLink size={13} /> live
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {filtered.length === 0 && (
+            <div className="sketch-card-sm sk-bg-paper p-10 text-center">
+              <p className="font-[var(--font-hand)] text-xl font-bold">
+                nothing found lol (｡•́︿•̀｡)
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setTag('all');
+                  setQuery('');
+                }}
+                className="key-btn key-btn-red px-4 py-2 mt-4 text-sm"
+              >
+                reset
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {/* Detail Modal */}
@@ -497,14 +536,14 @@ export default function ProjectsBoard({ projects, meta }: Props) {
           onClick={() => setSelected(null)}
         >
           <div
-            className="sketch-card relative max-w-xl w-full p-6 sm:p-8 max-h-[88vh] overflow-y-auto bg-[var(--paper-bright)]"
+            className="sketch-card sk-bg-paper sk-var-2 max-w-xl w-full p-6 sm:p-8 max-h-[88vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelected(null)}
               aria-label="Close project details"
-              className="key-btn absolute top-4 right-4 w-9 h-9 bg-[var(--card)] text-[var(--ink)]"
+              className="key-btn absolute top-4 right-4 w-9 h-9"
               style={{ '--key-deep': '3px' } as React.CSSProperties}
             >
               <X size={18} />
@@ -524,38 +563,21 @@ export default function ProjectsBoard({ projects, meta }: Props) {
             </div>
 
             {selected.cover && (
-              <div className="mt-4 rounded-xl overflow-hidden border-[3px] border-[var(--border-ink)]">
+              <div className="mt-4 overflow-hidden border-[3px] border-[var(--border-ink)]">
                 <img src={selected.cover} alt="" className="w-full max-h-64 object-cover" />
               </div>
             )}
 
             <p className="mt-4 text-base leading-relaxed">{selected.summary}</p>
 
-            {selected.shortDescription && selected.shortDescription !== selected.summary && (
-              <p className="mt-3 text-sm opacity-75 font-[var(--font-mono)] border-l-4 border-[var(--red)] pl-3">
-                {selected.shortDescription}
-              </p>
-            )}
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {selected.tags.map((t) => (
-                <span
-                  key={t}
-                  className="font-[var(--font-mono)] text-xs font-bold px-2.5 py-1 rounded-full border-2 border-[var(--border-ink)] bg-[var(--card)]"
-                >
-                  #{t}
-                </span>
-              ))}
-            </div>
-
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={selected.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="key-btn px-5 py-2.5 bg-[var(--ink)] text-[var(--paper)] text-sm"
+                className="key-btn key-btn-ink px-5 py-2.5 text-sm"
               >
-                <Code2 size={16} /> View Repo
+                <Code2 size={16} /> repo
               </a>
               {selected.homepage && (
                 <a
@@ -564,7 +586,7 @@ export default function ProjectsBoard({ projects, meta }: Props) {
                   rel="noopener noreferrer"
                   className="key-btn key-btn-red px-5 py-2.5 text-sm"
                 >
-                  <ExternalLink size={16} /> Open Live Demo
+                  <ExternalLink size={16} /> open live
                 </a>
               )}
             </div>

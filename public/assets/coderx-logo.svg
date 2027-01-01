@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Original hand-drawn Coderx stamp logo (rough ink square + sketchy cx/brackets) -->
+  <path
+    d="M10 11 C22 7, 41 12, 54 9 C58 21, 53 40, 56 53 C44 57, 25 52, 11 55 C7 43, 12 24, 10 11 Z"
+    fill="#ec3750"
+    stroke="#1c191e"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- White paper sticker outline glint -->
+  <path
+    d="M16 15 C26 13, 39 16, 48 14"
+    stroke="#fff6eb"
+    stroke-width="2"
+    stroke-linecap="round"
+    opacity="0.45"
+  />
+  <!-- Hand-drawn C -->
+  <path
+    d="M27 23 C19 21, 14 27, 15 34 C16 41, 22 44, 28 40"
+    stroke="#fff6eb"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Hand-drawn X -->
+  <path
+    d="M34 24 C39 30, 44 36, 48 41 M47 23 C42 29, 38 35, 33 41"
+    stroke="#fff6eb"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <!-- Tiny doodle spark -->
+  <path
+    d="M49 12 L52 7 M54 15 L59 13"
+    stroke="#1c191e"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+</svg>

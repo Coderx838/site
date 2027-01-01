@@ -59,16 +59,15 @@ export default function StickyClock() {
 
   return (
     <div
-      className="relative select-none sketch-card-sm bg-[var(--pastel-yellow)] text-[#221d1a] dark:bg-[#2a2a33] dark:text-[#fff6eb] p-5 w-full max-w-[300px] transition-transform duration-300 hover:rotate-0"
-      style={{ transform: 'rotate(-4.5deg)' }}
+      className="sketch-card-sm sk-var-3 sk-bg-yellow text-[#221d1a] dark:sk-bg-dark dark:text-[#fff6eb] relative select-none p-5 w-full max-w-[300px] transition-transform duration-300 hover:rotate-0"
+      style={{ transform: 'rotate(-4deg)' }}
     >
-      {/* Masking tape on top */}
       <div className="tape -top-3 left-1/2 -translate-x-1/2" />
 
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="font-[var(--font-mono)] text-[11px] font-bold uppercase tracking-widest opacity-70">
-            INDIA · IST (UTC+5:30)
+            my time · india (ist)
           </p>
           <div className="flex items-baseline gap-1 mt-1">
             <span
@@ -82,7 +81,7 @@ export default function StickyClock() {
             </span>
           </div>
           <p className="font-[var(--font-mono)] text-xs font-bold mt-1.5 opacity-80">
-            {clock ? `${clock.day} · ${clock.date}` : 'LOADING CLOCK...'}
+            {clock ? `${clock.day} · ${clock.date}` : 'waking up...'}
           </p>
         </div>
 
@@ -92,13 +91,6 @@ export default function StickyClock() {
           className="sticker-img w-14 h-14 object-contain shrink-0"
           draggable={false}
         />
-      </div>
-
-      <div className="mt-3 pt-2.5 border-t-2 border-dashed border-current/25 flex items-center gap-2">
-        <span className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--red)] animate-pulse" />
-        <span className="font-[var(--font-hand)] text-sm font-bold leading-tight">
-          {clock ? clock.status : 'checking the desk...'}
-        </span>
       </div>
     </div>
   );

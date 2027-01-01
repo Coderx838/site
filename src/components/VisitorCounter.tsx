@@ -61,15 +61,12 @@ export default function VisitorCounter() {
 
   return (
     <div
-      className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg border-2 border-dashed border-white/35 bg-white/5 font-[var(--font-clock)] text-sm tracking-widest select-none"
-      title={
-        isLocal
-          ? 'Local preview counter (connect Upstash Redis in /api/visits for global count)'
-          : 'Global visitor count'
-      }
+      className="inline-flex items-center gap-2.5 px-3.5 py-2 border-2 border-dashed border-white/40 bg-white/5 font-[var(--font-clock)] text-sm tracking-widest select-none"
+      style={{ borderRadius: '14px 120px 10px 100px / 110px 12px 100px 14px', transform: 'rotate(-1.5deg)' }}
+      title={isLocal ? 'local count rn (plug in upstash redis for global)' : 'global visitors'}
     >
       <span className="font-[var(--font-mono)] text-[10px] uppercase tracking-wider opacity-75">
-        VISITOR
+        visitor
       </span>
       <span className="text-[var(--orange)] font-black text-base">#{padded}</span>
     </div>

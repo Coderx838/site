@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 ---
 
-<BaseLayout title="404 — Off the Sketchbook · Coderx">
+<BaseLayout title="404 · lost lol">
   <Navbar />
   <main id="main" class="flex-1 flex flex-col items-center justify-center px-6 py-20 text-center relative overflow-hidden">
     <div class="relative flex items-center justify-center gap-3 sm:gap-6 mb-6">
@@ -27,24 +27,23 @@ import Navbar from '../components/Navbar.astro';
     </div>
 
     <h1 class="font-[var(--font-display)] text-3xl sm:text-4xl font-extrabold">
-      You wandered off the sketchbook page!
+      wrong page bro (＞﹏＜)
     </h1>
     <p class="text-base opacity-75 mt-2 max-w-md font-[var(--font-hand)]">
-      (you can drag the 404 stickers around while you&apos;re here, or head back to the desk.)
+      no idea how u got here. drag the 404 around or go back home.
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3 justify-center">
       <a href="/" class="key-btn key-btn-red px-6 py-3 text-base">
-        Back to the Desk
+        take me home
       </a>
-      <a href="/#projects" class="key-btn px-6 py-3 bg-[var(--card)] text-[var(--ink)] text-base">
-        Browse Projects
+      <a href="/#projects" class="key-btn px-6 py-3 text-base">
+        projects
       </a>
     </div>
   </main>
 
   <script is:inline>
-    // Tiny drag script inspired by hackclub/stickers-v3/404.js
     document.querySelectorAll('[data-drag="true"]').forEach((el) => {
       let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, z = 10;
       el.style.touchAction = 'none';

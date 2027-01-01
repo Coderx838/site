@@ -1,25 +1,16 @@
 ---
-title: "Starting the sketchbook desk & building Updater-Kun"
+title: "finally actually making my portfolio (for real this time)"
 date: 2027-01-01
-summary: "After putting my portfolio off since September 2026, I finally sat down on Jan 1 to build something tactile, hand-drawn, and self-updating."
-tags: ["meta", "portfolio", "updater-kun"]
-mood: "shipping at odd hours"
+summary: "started in sep 2026, ditched it immediately, came back on jan 1 2027. also built updater-kun so i never have to update my project list by hand."
+tags: ["meta", "updater-kun"]
+mood: "actually shipping"
 draft: false
 ---
 
-I started planning this site back on **27 Sep 2026**, got distracted, left it sitting in a folder, and came back on **1 Jan 2027** to actually ship it.
+so yeah i started planning this site on **27 sep 2026**, got scared/lazy, left it rotting in a folder, and came back on **1 jan 2027** like "ok fine let's actually do it."
 
-I didn't want another clean corporate portfolio with three purple cards and a "passionate developer" bio. I wanted something that feels like my actual desk:
+didn't wanna make another boring clean dev site with fake quotes and gradient blobs. wanted something messy and hand-drawn that looks like my actual notebook + a ton of hack club stickers slapped on it.
 
-- **Warm sketchbook paper** by default, plus a **late-night desk dark mode** using Hack Club's charcoal & cream palette.
-- **Stickers everywhere** — draggable, tilted, and peelable on desktop (with a WebGL page-curl shader inspired by `hackclub/stickers-v3`).
-- **Updater-Kun** — my little anime-named GitHub Actions worker that wakes up every 6 hours, scans `Coderx838` for repos tagged `updater-kun` (or `#updater-kun` in the description), reads their `README.md`, and commits the updated project list right back here.
-- **Airmail Mailbox** — drop a note in the envelope and it lands straight in my inbox.
+also made **updater-kun** so i literally never have to edit project cards manually. every 6 hours a github action scans my repos for the `updater-kun` topic or `#updater-kun` in the description, reads the readme, and commits the list back here.
 
-To add a new project later, all I have to do is add the topic **`updater-kun`** or `#updater-kun` in the repo description — and optionally drop a comment at the top of the README:
-
-```html
-<!-- updater-kun: title=Custom Title; summary=One-liner; featured=true; tags=web,cool -->
-```
-
-That's it. More weird logs whenever I feel like writing them.
+if this website breaks tomorrow i am blaming css, cosmic rays, and my cat (i do not own a cat). anyway congrats on reading the very first yap, go peel a sticker or smth ＞﹏＜

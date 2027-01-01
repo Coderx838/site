@@ -20,15 +20,15 @@ const { Content } = await render(post);
   <Navbar active="blog" />
 
   <main id="main" class="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 py-12">
-    <a href="/blog" class="key-btn px-4 py-2 text-xs bg-[var(--card)] text-[var(--ink)] mb-6">
-      ← back to notebook
+    <a href="/blog" class="key-btn px-4 py-2 text-xs mb-6">
+      ← back
     </a>
 
-    <article class="sketch-card notebook-paper p-6 sm:p-10 md:pl-20">
+    <article class="sketch-card sk-notebook sk-var-2 p-6 sm:p-10 md:pl-20">
       <div class="flex flex-wrap items-center gap-3 font-[var(--font-mono)] text-xs font-bold mb-3">
         <span class="text-[var(--red-text)]">{post.data.date.toISOString().slice(0, 10)}</span>
         {post.data.mood && (
-          <span class="px-2.5 py-0.5 rounded-full bg-[var(--pastel-yellow)] text-[#221d1a]">
+          <span class="sketch-pill sk-bg-yellow px-2.5 py-0.5 text-[#221d1a]">
             {post.data.mood}
           </span>
         )}
@@ -38,13 +38,13 @@ const { Content } = await render(post);
         {post.data.title}
       </h1>
 
-      <div class="space-y-4 text-base leading-8 [&_h2]:font-[var(--font-display)] [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_pre]:p-4 [&_pre]:rounded-xl [&_pre]:border-2 [&_pre]:border-[var(--border-ink)] [&_pre]:overflow-x-auto [&_pre]:text-xs [&_code]:font-[var(--font-mono)] [&_code]:text-sm [&_code]:px-1 [&_code]:rounded [&_code]:bg-black/10 dark:[&_code]:bg-white/10 [&_pre_code]:bg-transparent [&_pre_code]:p-0">
+      <div class="space-y-4 text-base leading-8 [&_h2]:font-[var(--font-display)] [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_pre]:p-4 [&_pre]:border-2 [&_pre]:border-[var(--border-ink)] [&_pre]:overflow-x-auto [&_pre]:text-xs [&_code]:font-[var(--font-mono)] [&_code]:text-sm [&_code]:px-1 [&_code]:bg-black/10 dark:[&_code]:bg-white/10 [&_pre_code]:bg-transparent [&_pre_code]:p-0">
         <Content />
       </div>
 
       <div class="mt-8 pt-4 border-t-2 border-dashed border-[var(--border-subtle)] flex flex-wrap gap-2">
         {post.data.tags.map((t) => (
-          <span class="font-[var(--font-mono)] text-xs font-bold px-2.5 py-1 rounded-full border-2 border-[var(--border-ink)] bg-[var(--paper-bright)]">
+          <span class="sketch-pill sk-bg-paper font-[var(--font-mono)] text-xs font-bold px-2.5 py-1">
             #{t}
           </span>
         ))}

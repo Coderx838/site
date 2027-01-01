@@ -4,8 +4,10 @@
 
 /* ==========================================================================
    Coderx Sketchbook Design System
-   Light mode: warm sketchbook paper (#f1e5cf / #fbf2e2, inspired by Fusering V2)
-   Dark mode:  Hack Club dark palette (#17171d / #fff6eb / #ec3750 / #ff8c37)
+   Light: warm sketchbook paper (#f1e5cf / #fbf2e2)
+   Dark:  Hack Club dark palette (#17171d / #fff6eb / #ec3750 / #ff8c37)
+   All containers use SVG-displaced rough ink borders (via ::before) so
+   edges feel hand-drawn while text stays crisp and readable.
    ========================================================================== */
 
 :root {
@@ -13,29 +15,30 @@
   --paper-bright: #fbf2e2;
   --card: #fffdf7;
   --card-hover: #fff7e6;
-  --ink: #242126;
-  --ink-soft: #4c464f;
-  --muted: rgba(36, 33, 38, 0.68);
-  --border-ink: #292929;
-  --border-subtle: rgba(41, 41, 41, 0.25);
-  --grid-dot: rgba(41, 41, 41, 0.14);
-  --grid-line: rgba(145, 118, 86, 0.14);
+  --ink: #221f24;
+  --ink-soft: #3f3942;
+  --muted: rgba(34, 31, 36, 0.72);
+  --border-ink: #221f24;
+  --border-subtle: rgba(34, 31, 36, 0.34);
+  --grid-dot: rgba(41, 41, 41, 0.16);
+  --grid-line: rgba(145, 118, 86, 0.13);
 
   --red: #ec3750;
-  --red-text: #c21e39;
+  --red-text: #be1e3a;
   --orange: #ff8c37;
   --pastel-blue: #a9c6d8;
   --pastel-pink: #e8b4c4;
   --pastel-green: #acd9a1;
   --pastel-yellow: #f7e38c;
   --pastel-orange: #f2ac7b;
+  --hl-bg: #f6dc6b;
+  --hl-fg: #1f1b1e;
   --cork: #b0825d;
   --cork-frame: #5e3f28;
-  --tape: rgba(250, 232, 162, 0.82);
+  --tape: rgba(246, 224, 148, 0.86);
 
-  --shadow-hard: 6px 6px 0px 0px rgba(36, 33, 38, 0.88);
-  --shadow-hard-sm: 4px 4px 0px 0px rgba(36, 33, 38, 0.88);
-  --shadow-hard-lg: 10px 10px 0px 0px rgba(36, 33, 38, 0.25);
+  --shadow-hard: 6px 7px 0px rgba(34, 31, 36, 0.9);
+  --shadow-hard-sm: 4px 5px 0px rgba(34, 31, 36, 0.88);
   --shadow-key-side: #1c191e;
 
   --footer-bg: #222026;
@@ -50,18 +53,19 @@
 }
 
 html.dark {
-  /* Hack Club dark palette (from hackclub/site app/globals.css) */
+  /* Hack Club dark palette (hackclub/site app/globals.css) */
   --paper: #17171d;
   --paper-bright: #1f1f27;
   --card: #1f1f27;
   --card-hover: #2a2a33;
   --ink: #fff6eb;
-  --ink-soft: #e6dacb;
-  --muted: rgba(255, 246, 235, 0.7);
-  --border-ink: rgba(255, 246, 235, 0.28);
-  --border-subtle: rgba(255, 246, 235, 0.14);
-  --grid-dot: rgba(255, 246, 235, 0.11);
-  --grid-line: rgba(255, 246, 235, 0.05);
+  --ink-soft: #ede2d3;
+  --muted: rgba(255, 246, 235, 0.72);
+  /* Stronger chalk/gel-pen ink border on dark paper so rough edges pop */
+  --border-ink: rgba(255, 246, 235, 0.68);
+  --border-subtle: rgba(255, 246, 235, 0.28);
+  --grid-dot: rgba(255, 246, 235, 0.13);
+  --grid-line: rgba(255, 246, 235, 0.055);
 
   --red: #ec3750;
   --red-text: #ff5c72;
@@ -71,13 +75,14 @@ html.dark {
   --pastel-green: #2d5133;
   --pastel-yellow: #594b1e;
   --pastel-orange: #6c3f24;
+  --hl-bg: rgba(255, 140, 55, 0.34);
+  --hl-fg: #fff6eb;
   --cork: #2b2320;
-  --cork-frame: #111116;
-  --tape: rgba(255, 140, 55, 0.35);
+  --cork-frame: #0f0f14;
+  --tape: rgba(255, 198, 128, 0.34);
 
-  --shadow-hard: 6px 6px 0px 0px rgba(0, 0, 0, 0.78);
-  --shadow-hard-sm: 4px 4px 0px 0px rgba(0, 0, 0, 0.78);
-  --shadow-hard-lg: 10px 10px 0px 0px rgba(0, 0, 0, 0.55);
+  --shadow-hard: 6px 7px 0px rgba(0, 0, 0, 0.85);
+  --shadow-hard-sm: 4px 5px 0px rgba(0, 0, 0, 0.85);
   --shadow-key-side: #000000;
 
   --footer-bg: #000000;
@@ -111,13 +116,11 @@ body {
   margin: 0;
   overflow-x: clip;
   background-color: var(--paper);
-  /* Subtle sketchbook dot + graph paper texture */
   background-image:
-    radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px),
+    radial-gradient(var(--grid-dot) 1.3px, transparent 1.3px),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px, 112px 112px, 112px 112px;
-  background-position: 0 0, -1px -1px, -1px -1px;
+  background-size: 26px 26px, 104px 104px, 104px 104px;
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -129,85 +132,228 @@ body {
   }
 }
 
-/* Hand-drawn subtle rough card frame */
+/* ==========================================================================
+   ROUGH HAND-DRAWN BOXES
+   The ::before pseudo-element draws the bg, border & hard shadow and passes
+   through an SVG feDisplacementMap filter so every edge wobbles like ink on
+   sketchbook paper while child text stays 100% razor sharp!
+   ========================================================================== */
+
+@layer components {
+  .sketch-card,
+  .sketch-card-sm,
+  .sketch-pill {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    --sk-bg: var(--card);
+    --sk-border: 3px;
+    --sk-color: var(--border-ink);
+    --sk-shadow: var(--shadow-hard);
+    --sk-radius: 255px 14px 225px 16px / 14px 225px 16px 255px;
+    --sk-filter: url(#rough-edge);
+  }
+}
+
+.sketch-card::before,
+.sketch-card-sm::before,
+.sketch-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sk-bg);
+  border: var(--sk-border) solid var(--sk-color);
+  border-radius: var(--sk-radius);
+  box-shadow: var(--sk-shadow);
+  filter: var(--sk-filter);
+  pointer-events: none;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
 .sketch-card {
-  background: var(--card);
-  border: 3.5px solid var(--border-ink);
-  border-radius: 1.25rem;
-  box-shadow: var(--shadow-hard);
+  --sk-border: 3.5px;
+  --sk-shadow: var(--shadow-hard);
+  --sk-radius: 260px 14px 240px 16px / 14px 240px 16px 260px;
 }
 
 .sketch-card-sm {
+  --sk-border: 2.75px;
+  --sk-shadow: var(--shadow-hard-sm);
+  --sk-radius: 185px 12px 170px 13px / 12px 170px 13px 185px;
+  --sk-filter: url(#rough-edge-sm);
+}
+
+.sketch-pill {
+  --sk-border: 2.5px;
+  --sk-shadow: 2px 3px 0 rgba(34, 31, 36, 0.72);
+  --sk-radius: 110px 32px 140px 28px / 34px 120px 26px 135px;
+  --sk-filter: url(#rough-pill);
+}
+html.dark .sketch-pill {
+  --sk-shadow: 2px 3px 0 rgba(0, 0, 0, 0.75);
+}
+
+/* Hand-cut shape variations so neighboring boxes never look identical */
+.sk-var-1 { --sk-radius: 22px 240px 18px 255px / 220px 16px 255px 18px; }
+.sk-var-2 { --sk-radius: 255px 18px 220px 20px / 20px 235px 18px 255px; }
+.sk-var-3 { --sk-radius: 16px 210px 22px 190px / 195px 18px 210px 16px; }
+.sk-var-4 { --sk-radius: 180px 14px 210px 12px / 14px 190px 12px 210px; }
+
+/* Color overrides that target the sketchy pseudo-element layer */
+.sk-bg-paper   { --sk-bg: var(--paper-bright); }
+.sk-bg-card    { --sk-bg: var(--card); }
+.sk-bg-yellow  { --sk-bg: var(--pastel-yellow); }
+.sk-bg-blue    { --sk-bg: var(--pastel-blue); }
+.sk-bg-pink    { --sk-bg: var(--pastel-pink); }
+.sk-bg-green   { --sk-bg: var(--pastel-green); }
+.sk-bg-orange  { --sk-bg: var(--pastel-orange); }
+.sk-bg-red     { --sk-bg: var(--red); }
+.sk-bg-ink     { --sk-bg: var(--ink); }
+.sk-bg-dark    { --sk-bg: #2a2a33; }
+.sk-bg-dashed  { --sk-bg: transparent; }
+
+.sk-dashed::before {
+  border-style: dashed;
+  border-width: 3px;
+}
+
+.sk-notebook::before {
+  background-color: var(--card);
+  background-image:
+    linear-gradient(to right, transparent 46px, rgba(236, 55, 80, 0.36) 46px, rgba(236, 55, 80, 0.36) 48px, transparent 48px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 30px, var(--grid-line) 30px, var(--grid-line) 31px);
+}
+@media (max-width: 767px) {
+  .sk-notebook::before {
+    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 30px, var(--grid-line) 30px, var(--grid-line) 31px);
+  }
+}
+
+/* Rough hand-drawn double-line doodle underline / border accent */
+.sketch-input {
   background: var(--card);
-  border: 3px solid var(--border-ink);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-hard-sm);
+  border: 2.5px solid var(--border-ink);
+  border-radius: 14px 210px 16px 200px / 190px 12px 210px 14px;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.sketch-input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 3px 4px 0 rgba(236, 55, 80, 0.45);
 }
 
-/* Slightly imperfect hand-cut card corners */
-.wobble-box {
-  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
-}
-
-/* Washi / masking tape strip */
+/* Torn masking tape strip (jagged cut ends, NOT a smooth rectangle) */
 .tape {
   position: absolute;
-  width: 84px;
-  height: 22px;
+  width: 90px;
+  height: 24px;
   background: var(--tape);
-  border: 1.5px solid rgba(41, 41, 41, 0.16);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-  transform: rotate(-3deg);
+  border-top: 1.5px solid rgba(34, 31, 36, 0.16);
+  border-bottom: 1.5px solid rgba(34, 31, 36, 0.16);
+  clip-path: polygon(
+    2% 4%, 98% 0%, 96% 24%, 100% 42%, 95% 63%, 99% 84%, 97% 100%,
+    3% 96%, 0% 78%, 4% 58%, 1% 36%, 4% 18%
+  );
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  transform: rotate(-3.5deg);
   pointer-events: none;
   z-index: 4;
 }
 html.dark .tape {
-  border-color: rgba(255, 246, 235, 0.18);
+  border-color: rgba(255, 246, 235, 0.22);
 }
 
-/* Chunky tactile key-cap button (inspired by hackclub/stickers-v3) */
-.key-btn {
-  --key-side: var(--shadow-key-side);
-  --key-deep: 5px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  border: 3px solid var(--border-ink);
-  border-radius: 0.9rem;
+/* Chunky rough hand-drawn key-cap button */
+@layer components {
+  .key-btn {
+    --key-side: var(--shadow-key-side);
+    --key-deep: 5px;
+    --sk-bg: var(--card);
+    --sk-color: var(--border-ink);
+    --sk-radius: 185px 14px 165px 12px / 14px 165px 12px 185px;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    transform: translateY(0);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+  }
+}
+
+.key-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sk-bg);
+  border: 3px solid var(--sk-color);
+  border-radius: var(--sk-radius);
   box-shadow: 0 var(--key-deep) 0 var(--key-side);
-  transform: translateY(0);
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.18s ease;
-  cursor: pointer;
-  user-select: none;
-  text-decoration: none;
+  filter: url(#rough-pill);
+  transition: box-shadow 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease;
+  pointer-events: none;
 }
 
 .key-btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) rotate(-0.5deg);
+}
+.key-btn:hover::before {
   box-shadow: 0 calc(var(--key-deep) + 2px) 0 var(--key-side);
 }
 
 .key-btn:active {
   transform: translateY(var(--key-deep));
+  transition-duration: 60ms;
+}
+.key-btn:active::before {
   box-shadow: 0 0 0 var(--key-side);
   transition-duration: 60ms;
 }
 
 .key-btn-red {
-  background: var(--red);
+  --sk-bg: var(--red);
   color: #fff;
-  border-color: #1c191e;
+  --sk-color: #1c191e;
   --key-side: #8b1428;
 }
 html.dark .key-btn-red {
-  border-color: #fff6eb;
+  --sk-color: #fff6eb;
   --key-side: #7f1023;
+}
+
+.key-btn-ink {
+  --sk-bg: var(--ink);
+  color: var(--paper);
+}
+
+.key-btn-yellow {
+  --sk-bg: var(--pastel-yellow);
+  color: #221d1a;
+}
+
+.key-btn-blue {
+  --sk-bg: var(--pastel-blue);
+  color: #1f1c20;
+}
+html.dark .key-btn-blue {
+  color: #fff6eb;
+}
+
+.key-btn-paper {
+  --sk-bg: var(--paper-bright);
+  color: var(--ink);
 }
 
 /* Die-cut sticker outline on hero headline */
@@ -217,18 +363,33 @@ html.dark .key-btn-red {
   color: var(--red);
   -webkit-text-stroke: 0.08em #fffdf8;
   paint-order: stroke fill;
-  filter: drop-shadow(0 6px 0 rgba(36, 33, 38, 0.24));
+  filter: drop-shadow(0 6px 0 rgba(34, 31, 36, 0.25));
 }
 html.dark .die-cut-title {
   -webkit-text-stroke: 0.075em #fff6eb;
   filter: drop-shadow(0 7px 0 rgba(0, 0, 0, 0.65));
 }
 
-/* Marker highlight underline */
+/* Uneven hand-drawn highlighter marker swipe */
 .marker-hl {
-  background: linear-gradient(transparent 56%, var(--pastel-yellow) 56%, var(--pastel-yellow) 94%, transparent 94%);
-  padding: 0 0.2em;
-  border-radius: 3px;
+  position: relative;
+  display: inline-block;
+  padding: 0 0.28em;
+  color: var(--hl-fg);
+  z-index: 0;
+}
+.marker-hl::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -3px;
+  bottom: 0.04em;
+  top: 0.35em;
+  background: var(--hl-bg);
+  z-index: -1;
+  transform: rotate(-1.4deg) skewX(-8deg);
+  border-radius: 3px 9px 4px 7px;
+  filter: url(#rough-pill);
 }
 
 /* Vinyl spin for Music Widget */
@@ -253,8 +414,16 @@ html.dark .die-cut-title {
   animation: float-gentle 4.8s ease-in-out infinite;
 }
 
-/* Airmail diagonal stripes (inspired by hackclub/site StickerEnvelopeLink) */
+/* Airmail diagonal stripes */
 .airmail-border {
+  position: relative;
+  isolation: isolate;
+}
+.airmail-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: repeating-linear-gradient(
     45deg,
     #ec3750 0 12px,
@@ -262,8 +431,13 @@ html.dark .die-cut-title {
     #338eda 24px 36px,
     #fffdf8 36px 48px
   );
+  border: 3.5px solid var(--border-ink);
+  border-radius: 260px 16px 240px 18px / 18px 240px 16px 260px;
+  box-shadow: var(--shadow-hard);
+  filter: url(#rough-edge);
+  pointer-events: none;
 }
-html.dark .airmail-border {
+html.dark .airmail-border::before {
   background: repeating-linear-gradient(
     45deg,
     #ec3750 0 12px,
@@ -273,7 +447,7 @@ html.dark .airmail-border {
   );
 }
 
-/* Stamp slap animation for Mailbox send confirmation */
+/* Stamp slap animation for Mailbox */
 @keyframes stamp-slap {
   0% { opacity: 0; transform: scale(2.4) rotate(-22deg); }
   70% { opacity: 1; transform: scale(0.92) rotate(-8deg); }
@@ -283,41 +457,25 @@ html.dark .airmail-border {
   animation: stamp-slap 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-/* Ruled notebook paper for Blog pages */
-.notebook-paper {
-  background-color: var(--card);
-  background-image:
-    linear-gradient(to right, transparent 48px, rgba(236, 55, 80, 0.32) 48px, rgba(236, 55, 80, 0.32) 50px, transparent 50px),
-    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--grid-line) 31px, var(--grid-line) 32px);
-}
-
-@media (max-width: 767px) {
-  .notebook-paper {
-    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--grid-line) 31px, var(--grid-line) 32px);
-  }
-}
-
 /* Focus visible */
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px dashed var(--orange);
   outline-offset: 3px;
 }
 
-/* Reduced motion safety */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .float-gentle, .vinyl-spin, .stamp-slap { animation: none !important; }
-  .key-btn { transition: none !important; }
+  .key-btn, .key-btn::before { transition: none !important; }
 }
 
-/* Smooth non-selectable stickers */
 .sticker-img {
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.24));
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.28));
 }
 
-/* Corkboard subtle dot texture */
 .corkboard-surface {
   background-color: var(--cork);
   background-image:
@@ -325,4 +483,9 @@ html.dark .airmail-border {
     radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 16px 16px, 24px 24px;
   background-position: 0 0, 8px 10px;
+}
+
+/* Rough pencil stroke SVG helper */
+.pencil-stroke {
+  filter: url(#rough-pill);
 }

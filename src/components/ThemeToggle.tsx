@@ -22,19 +22,19 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? 'Switch to sketchbook paper mode' : 'Switch to Hack Club dark mode'}
-      title={dark ? 'Paper mode' : 'Late-night dark mode'}
-      className="key-btn px-3 py-2 text-sm bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--pastel-yellow)] dark:hover:bg-[var(--card-hover)]"
-      style={{ transform: dark ? 'rotate(3deg)' : 'rotate(-4deg)' }}
+      title={dark ? 'light paper' : 'dark mode'}
+      className="key-btn px-3 py-1.5 text-xs font-[var(--font-mono)]"
+      style={{ '--key-deep': '3px', transform: dark ? 'rotate(3deg)' : 'rotate(-4deg)' } as React.CSSProperties}
     >
       {dark ? (
         <>
-          <Sun size={18} className="text-[var(--orange)]" strokeWidth={2.5} />
-          <span className="hidden sm:inline font-[var(--font-mono)] text-xs">PAPER</span>
+          <Sun size={16} className="text-[var(--orange)]" strokeWidth={2.5} />
+          <span className="hidden sm:inline">paper</span>
         </>
       ) : (
         <>
-          <Moon size={18} className="text-[var(--ink)]" strokeWidth={2.5} />
-          <span className="hidden sm:inline font-[var(--font-mono)] text-xs">DARK</span>
+          <Moon size={16} className="text-[var(--ink)]" strokeWidth={2.5} />
+          <span className="hidden sm:inline">dark</span>
         </>
       )}
     </button>

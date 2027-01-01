@@ -82,9 +82,9 @@ export default function HeroTitle() {
         })}
       </h1>
 
-      <div className="mt-2 flex items-center justify-center lg:justify-start gap-3">
-        <span className="font-[var(--font-hand)] text-xs sm:text-sm opacity-65">
-          psst — you can drag the letters!
+      <div className="mt-2 flex items-center justify-center gap-3">
+        <span className="font-[var(--font-hand)] text-xs sm:text-sm opacity-70">
+          ye u can drag the letters around
         </span>
         {hasMoved && (
           <button
@@ -92,7 +92,7 @@ export default function HeroTitle() {
             onClick={() => setOffsets(LETTERS.map(() => ({ x: 0, y: 0 })))}
             className="font-[var(--font-mono)] text-xs underline underline-offset-2 text-[var(--red-text)] hover:opacity-80 cursor-pointer"
           >
-            snap back
+            put em back
           </button>
         )}
       </div>

@@ -9,20 +9,20 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<BaseLayout title="Notebook Logs · Coderx" description="Devlogs, random writeups, and rough sketchbook notes by Coderx.">
+<BaseLayout title="yaps · Coderx" description="random writeups, half-finished thoughts, and devlogs from Coderx.">
   <Navbar active="blog" />
 
   <main id="main" class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 py-14">
     <div class="flex items-center justify-between gap-4 mb-10">
       <div>
-        <span class="inline-block font-[var(--font-mono)] text-xs font-bold uppercase px-3 py-1 rounded-full border-2 border-[var(--border-ink)] bg-[var(--pastel-orange)] text-[#221d1a] dark:text-[#fff6eb] mb-3">
-          Notebook Archive
+        <span class="sketch-pill sk-bg-orange inline-block font-[var(--font-mono)] text-xs font-bold uppercase px-3.5 py-1 text-[#221d1a] dark:text-[#fff6eb] mb-3 -rotate-1">
+          notebook
         </span>
         <h1 class="font-[var(--font-display)] text-4xl sm:text-5xl font-extrabold">
-          Sketchbook Logs
+          yaps &amp; devlogs
         </h1>
         <p class="text-base opacity-75 mt-2">
-          Posts appear here whenever I drop a <code class="font-[var(--font-mono)] text-xs">.md</code> file into <code class="font-[var(--font-mono)] text-xs">src/content/blog/</code>.
+          i just drop markdown files in <code class="font-[var(--font-mono)] text-xs">src/content/blog/</code> whenever i feel like talking.
         </p>
       </div>
       <img src="/doodles/readme.svg" alt="" class="hidden sm:block w-24 h-24 object-contain" />
@@ -32,14 +32,14 @@ const posts = (await getCollection('blog'))
       {posts.map((post, idx) => (
         <a
           href={`/blog/${post.id}`}
-          class="sketch-card notebook-paper block p-6 md:pl-16 hover:-translate-y-1 transition-transform"
-          style={`transform: rotate(${idx % 2 === 0 ? -0.5 : 0.5}deg);`}
+          class={`sketch-card sk-notebook sk-var-${(idx % 4) + 1} block p-6 md:pl-16 hover:-translate-y-1 transition-transform`}
+          style={`transform: rotate(${idx % 2 === 0 ? -0.6 : 0.6}deg);`}
         >
           <div class="flex flex-wrap items-center gap-3 font-[var(--font-mono)] text-xs font-bold">
             <span class="text-[var(--red-text)]">{post.data.date.toISOString().slice(0, 10)}</span>
             {post.data.mood && (
-              <span class="px-2 py-0.5 rounded-full bg-[var(--pastel-yellow)] text-[#221d1a]">
-                mood: {post.data.mood}
+              <span class="sketch-pill sk-bg-yellow px-2.5 py-0.5 text-[#221d1a]">
+                {post.data.mood}
               </span>
             )}
           </div>
@@ -49,7 +49,7 @@ const posts = (await getCollection('blog'))
           <p class="text-base opacity-80 mt-2 leading-relaxed">{post.data.summary}</p>
           <div class="flex flex-wrap gap-2 mt-4">
             {post.data.tags.map((t) => (
-              <span class="font-[var(--font-mono)] text-xs font-bold px-2.5 py-0.5 rounded border border-[var(--border-subtle)]">
+              <span class="font-[var(--font-mono)] text-xs font-bold px-2.5 py-0.5 border border-dashed border-[var(--border-subtle)]">
                 #{t}
               </span>
             ))}

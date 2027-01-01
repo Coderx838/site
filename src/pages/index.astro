@@ -25,49 +25,43 @@ const posts = (await getCollection('blog'))
   <Navbar active="home" />
 
   <main id="main" class="flex-1 w-full">
-    <!-- ==================== HERO: THE SKETCHBOOK DESK ==================== -->
+    <!-- ==================== HERO ==================== -->
     <section class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
       <StickerPeelLayer client:load />
 
       <div class="relative z-10 flex flex-col items-center text-center">
-        <!-- Hand-drawn greeting pill -->
         <div
-          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-[3px] border-[var(--border-ink)] bg-[var(--paper-bright)] font-[var(--font-mono)] text-xs font-bold mb-6"
-          style="transform: rotate(-2deg); box-shadow: var(--shadow-hard-sm);"
+          class="sketch-pill sk-bg-paper inline-flex items-center gap-2 px-4 py-1.5 font-[var(--font-mono)] text-xs font-bold mb-6"
+          style="transform: rotate(-2.2deg);"
         >
           <img src="/stickers/orpheus-flag.webp" alt="" class="w-5 h-5 object-contain" />
-          <span>HACK CLUB · {profile.hackClubHandle} · {profile.location.toUpperCase()}</span>
+          <span>hack club {profile.hackClubHandle} · {profile.location.toLowerCase()}</span>
         </div>
 
-        <!-- Draggable die-cut CODERX title -->
         <HeroTitle client:load />
 
         <p class="mt-6 max-w-2xl text-lg sm:text-xl font-medium leading-relaxed text-[var(--ink-soft)]">
-          {profile.age} · <span class="marker-hl font-bold text-[#242126] dark:text-[#fff6eb]">coding addict</span> · anime · music · building weird things at odd hours.
+          i&apos;m {profile.age}, from india, and i make <span class="marker-hl font-bold">pretty random stuff</span> instead of sleeping. anime, music, and way too many side quests.
         </p>
 
-        <!-- Primary action buttons -->
         <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a href="#projects" class="key-btn key-btn-red px-6 py-3.5 text-lg">
-            See My Projects →
+          <a href="#projects" class="key-btn key-btn-red px-6 py-3 text-lg">
+            see projects →
           </a>
-          <a
-            href="#mailbox"
-            class="key-btn px-6 py-3.5 text-lg bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--pastel-blue)] dark:hover:bg-[var(--card-hover)]"
-          >
-            Drop a Note ✉
+          <a href="#mailbox" class="key-btn key-btn-blue px-6 py-3 text-lg">
+            send me mail ✉
           </a>
           <a
             href={profile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="key-btn px-5 py-3.5 text-base bg-[var(--paper-bright)] text-[var(--ink)] hover:bg-[var(--pastel-yellow)] dark:hover:bg-[var(--card-hover)]"
+            class="key-btn key-btn-paper px-5 py-3 text-base"
           >
-            GitHub (@{profile.githubUsername})
+            github (@{profile.githubUsername})
           </a>
         </div>
 
-        <!-- Mobile-friendly sticker row (replaces desktop absolute stickers) -->
+        <!-- Mobile sticker strip -->
         <div class="flex lg:hidden items-center justify-center gap-4 mt-10 flex-wrap">
           <img src="/stickers/juice-lucky-cat.webp" alt="Lucky cat sticker" class="sticker-img w-14 -rotate-12" />
           <img src="/stickers/hack-ramen-sticker.webp" alt="Hack ramen sticker" class="sticker-img w-16 rotate-6" />
@@ -75,7 +69,7 @@ const posts = (await getCollection('blog'))
           <img src="/stickers/orphmoji-yippee.webp" alt="Yippee Orpheus sticker" class="sticker-img w-14 rotate-12" />
         </div>
 
-        <!-- Desk widgets row: Live IST Clock + Spinning Music Vinyl -->
+        <!-- Live IST clock + Music vinyl -->
         <div class="mt-14 w-full max-w-3xl flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
           <StickyClock client:load />
           <MusicWidget />
@@ -83,11 +77,11 @@ const posts = (await getCollection('blog'))
       </div>
     </section>
 
-    <!-- Hand-drawn squiggle divider -->
+    <!-- Wobbly hand-drawn divider -->
     <div class="max-w-6xl mx-auto px-6" aria-hidden="true">
-      <svg viewBox="0 0 1200 24" class="w-full h-5 opacity-35" fill="none" preserveAspectRatio="none">
+      <svg viewBox="0 0 1200 28" class="w-full h-6 opacity-40 pencil-stroke" fill="none" preserveAspectRatio="none">
         <path
-          d="M0 12 Q 30 2, 60 12 T 120 12 T 180 12 T 240 12 T 300 12 T 360 12 T 420 12 T 480 12 T 540 12 T 600 12 T 660 12 T 720 12 T 780 12 T 840 12 T 900 12 T 960 12 T 1020 12 T 1080 12 T 1140 12 T 1200 12"
+          d="M0 14 Q 25 4, 50 14 T 100 14 T 150 14 T 200 14 T 250 14 T 300 14 T 350 14 T 400 14 T 450 14 T 500 14 T 550 14 T 600 14 T 650 14 T 700 14 T 750 14 T 800 14 T 850 14 T 900 14 T 950 14 T 1000 14 T 1050 14 T 1100 14 T 1150 14 T 1200 14"
           stroke="currentColor"
           stroke-width="3.5"
           stroke-linecap="round"
@@ -95,51 +89,52 @@ const posts = (await getCollection('blog'))
       </svg>
     </div>
 
-    <!-- ==================== ABOUT: CHARACTER SHEET ==================== -->
+    <!-- ==================== ABOUT ==================== -->
     <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 scroll-mt-24">
       <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
-        <!-- Dossier card -->
         <div
-          class="sketch-card relative p-6 sm:p-9 bg-[var(--paper-bright)]"
-          style="transform: rotate(-0.8deg);"
+          class="sketch-card sk-bg-paper sk-var-2 relative p-6 sm:p-9"
+          style="transform: rotate(-0.9deg);"
         >
-          <div class="tape -top-3 left-10"></div>
-          <span class="inline-block font-[var(--font-mono)] text-xs font-bold uppercase px-3 py-1 rounded-full border-2 border-[var(--border-ink)] bg-[var(--pastel-blue)] text-[#1f1c20] dark:text-[#fff6eb] mb-4">
-            Character Sheet · Who Am I?
+          <div class="tape -top-3.5 left-9"></div>
+
+          <span class="sketch-pill sk-bg-blue inline-block font-[var(--font-mono)] text-xs font-bold uppercase px-3.5 py-1 text-[#1f1c20] dark:text-[#fff6eb] mb-4 -rotate-1">
+            ok who is this guy
           </span>
 
           <h2 class="font-[var(--font-display)] text-3xl sm:text-5xl font-extrabold leading-tight">
-            Hi, I&apos;m Coderx <span class="font-[var(--font-hand)] text-[var(--red)]">( •̀ ω •́ )y</span>
+            yo, i&apos;m Coderx <span class="font-[var(--font-hand)] text-[var(--red)]">( •̀ ω •́ )y</span>
           </h2>
 
           <p class="mt-4 text-base sm:text-lg leading-relaxed text-[var(--ink-soft)]">
-            I&apos;m a <strong>{profile.age}-year-old</strong> developer from <strong>{profile.location}</strong> who builds things mostly because they sound funny or weirdly interesting — from an <span class="marker-hl font-semibold text-[#242126] dark:text-[#fff6eb]">SSH worldwide radio chat</span> to a <strong>pencil-drawn HandCricket game</strong>, a <strong>cat programming language</strong>, and local-first security scanners.
+            16, stuck in india, coding way too much. if an idea sounds dumb or funny enough i&apos;ll probably build it anyway. stuff like <span class="marker-hl font-bold">radio chat over ssh</span>, a pencil-drawn hand cricket game, a cat programming language, or random cli tools i wrote at 2am.
           </p>
 
-          <!-- Specs grid -->
-          <dl class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3 font-[var(--font-mono)] text-xs">
-            <div class="p-3 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--card)]">
-              <dt class="opacity-60 uppercase">Age</dt>
-              <dd class="font-bold text-base mt-0.5">{profile.age}</dd>
+          <!-- Rough hand-drawn stat boxes -->
+          <dl class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3.5 font-[var(--font-mono)] text-xs">
+            <div class="sketch-card-sm sk-bg-card sk-var-1 p-3.5" style="transform: rotate(-1.5deg);">
+              <dt class="opacity-60 uppercase">age</dt>
+              <dd class="font-bold text-lg mt-0.5">{profile.age}</dd>
             </div>
-            <div class="p-3 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--card)]">
-              <dt class="opacity-60 uppercase">Zone</dt>
-              <dd class="font-bold text-base mt-0.5">{profile.timezoneLabel}</dd>
+            <div class="sketch-card-sm sk-bg-card sk-var-3 p-3.5" style="transform: rotate(1.2deg);">
+              <dt class="opacity-60 uppercase">zone</dt>
+              <dd class="font-bold text-lg mt-0.5">{profile.timezoneLabel}</dd>
             </div>
-            <div class="p-3 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--card)] col-span-2 sm:col-span-1">
-              <dt class="opacity-60 uppercase">Club</dt>
-              <dd class="font-bold text-base mt-0.5">{profile.hackClubHandle}</dd>
+            <div class="sketch-card-sm sk-bg-card sk-var-4 p-3.5 col-span-2 sm:col-span-1" style="transform: rotate(-0.8deg);">
+              <dt class="opacity-60">Hackclub</dt>
+              <dd class="font-bold text-lg mt-0.5">{profile.hackClubHandle}</dd>
             </div>
           </dl>
 
-          <!-- Hobbies badges -->
-          <div class="mt-5 flex flex-wrap gap-2">
+          <!-- Rough sticker tags -->
+          <div class="mt-6 flex flex-wrap gap-2.5">
             {profile.hobbies.map((h, i) => {
-              const colors = ['var(--pastel-yellow)', 'var(--pastel-pink)', 'var(--pastel-green)', 'var(--pastel-orange)'];
+              const bgs = ['sk-bg-yellow', 'sk-bg-pink', 'sk-bg-green', 'sk-bg-orange'];
+              const rots = [-2, 1.8, -1.2, 2.2];
               return (
                 <span
-                  class="px-3 py-1 rounded-full border-2 border-[var(--border-ink)] font-[var(--font-hand)] text-sm font-bold text-[#221d1a] dark:text-[#fff6eb]"
-                  style={`background: ${colors[i % colors.length]}; transform: rotate(${i % 2 === 0 ? -1.5 : 1.5}deg);`}
+                  class={`sketch-pill ${bgs[i % bgs.length]} px-3.5 py-1 font-[var(--font-hand)] text-sm font-bold text-[#221d1a] dark:text-[#fff6eb]`}
+                  style={`transform: rotate(${rots[i % rots.length]}deg);`}
                 >
                   {h}
                 </span>
@@ -148,48 +143,54 @@ const posts = (await getCollection('blog'))
           </div>
         </div>
 
-        <!-- Hover-expanding sketchbook folder (inspired by itsketangupta) -->
-        <div class="flex flex-col items-center justify-center py-6">
-          <div class="relative w-72 h-56 group cursor-pointer select-none">
+        <!-- Hover-expanding folder -->
+        <div class="flex flex-col items-center justify-center py-10">
+          <div class="relative w-72 h-52 group cursor-pointer select-none mt-8">
             <!-- Folder back -->
-            <div class="absolute inset-x-0 bottom-0 h-44 rounded-2xl border-[3.5px] border-[var(--border-ink)] bg-[#d49b5a] dark:bg-[#5c4330] shadow-md">
-              <div class="absolute -top-6 left-4 w-28 h-8 rounded-t-xl border-[3.5px] border-b-0 border-[var(--border-ink)] bg-[#d49b5a] dark:bg-[#5c4330]"></div>
+            <div
+              class="absolute inset-x-0 bottom-0 h-40 z-0 border-[3.5px] border-[var(--border-ink)] bg-[#d49b5a] dark:bg-[#5c4330]"
+              style="border-radius: 18px 220px 14px 210px / 190px 14px 200px 16px; filter: url(#rough-edge-sm);"
+            >
+              <div
+                class="absolute -top-6 left-4 w-28 h-8 border-[3.5px] border-b-0 border-[var(--border-ink)] bg-[#d49b5a] dark:bg-[#5c4330]"
+                style="border-radius: 14px 18px 0 0;"
+              ></div>
             </div>
 
-            <!-- Fanning sheets on hover -->
+            <!-- Fanning paper tabs (no emojis, clean stacking) -->
             <a
               href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="absolute left-6 top-10 w-36 p-2.5 rounded-xl border-[2.5px] border-[var(--border-ink)] bg-[var(--pastel-green)] text-[#1f1c20] font-[var(--font-mono)] text-xs font-bold shadow transition-all duration-500 ease-out -rotate-6 group-hover:-translate-y-14 group-hover:-translate-x-5 group-hover:-rotate-12"
+              class="sketch-card-sm sk-bg-green sk-var-1 absolute z-10 left-5 bottom-12 w-32 p-2.5 text-[#1f1c20] dark:text-[#fff6eb] font-[var(--font-mono)] text-xs font-bold transition-all duration-300 ease-out -rotate-6 group-hover:-translate-y-20 group-hover:-translate-x-7 group-hover:-rotate-12"
             >
-              🐙 GitHub<br /><span class="opacity-70 text-[10px]">@Coderx838</span>
+              github<br /><span class="opacity-70 text-[10px]">@Coderx838</span>
             </a>
 
             <a
               href={profile.discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="absolute right-6 top-10 w-36 p-2.5 rounded-xl border-[2.5px] border-[var(--border-ink)] bg-[var(--pastel-pink)] text-[#1f1c20] font-[var(--font-mono)] text-xs font-bold shadow transition-all duration-500 ease-out rotate-6 group-hover:-translate-y-16 group-hover:translate-x-5 group-hover:rotate-12"
+              class="sketch-card-sm sk-bg-pink sk-var-2 absolute z-10 right-5 bottom-12 w-32 p-2.5 text-[#1f1c20] dark:text-[#fff6eb] font-[var(--font-mono)] text-xs font-bold transition-all duration-300 ease-out rotate-6 group-hover:-translate-y-20 group-hover:translate-x-7 group-hover:rotate-12"
             >
-              💬 Discord<br /><span class="opacity-70 text-[10px]">ping me!</span>
+              discord<br /><span class="opacity-70 text-[10px]">say hi :D</span>
             </a>
 
             <a
               href="#mailbox"
-              class="absolute left-1/2 -translate-x-1/2 top-12 w-36 p-2.5 rounded-xl border-[2.5px] border-[var(--border-ink)] bg-[var(--pastel-yellow)] text-[#1f1c20] font-[var(--font-mono)] text-xs font-bold shadow transition-all duration-500 ease-out rotate-2 group-hover:-translate-y-20 group-hover:rotate-0 text-center"
+              class="sketch-card-sm sk-bg-yellow sk-var-3 absolute z-10 left-1/2 -translate-x-1/2 bottom-14 w-32 p-2.5 text-[#1f1c20] dark:text-[#fff6eb] font-[var(--font-mono)] text-xs font-bold transition-all duration-300 ease-out rotate-2 group-hover:-translate-y-24 group-hover:rotate-0 text-center"
             >
-              ✉ Mailbox<br /><span class="opacity-70 text-[10px]">drop a letter</span>
+              mailbox<br /><span class="opacity-70 text-[10px]">leave a note</span>
             </a>
 
             <!-- Folder front flap -->
             <div
-              class="absolute inset-x-0 bottom-0 h-36 rounded-2xl border-[3.5px] border-[var(--border-ink)] bg-[#e8b474] dark:bg-[#75563e] flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:translate-y-1"
-              style="box-shadow: var(--shadow-hard);"
+              class="sketch-card-sm sk-var-4 absolute z-20 inset-x-0 bottom-0 h-36 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:translate-y-1"
+              style="--sk-bg: #e8b474;"
             >
               <img src="/stickers/my-name-is-nametag.webp" alt="" class="w-24 h-auto sticker-img -rotate-3" />
-              <span class="font-[var(--font-mono)] text-[11px] font-bold uppercase tracking-wider mt-1 text-[#242126] dark:text-[#fff6eb]">
-                hover folder to peek
+              <span class="font-[var(--font-mono)] text-[11px] font-bold uppercase tracking-wider mt-1 text-[#242126]">
+                hover folder to open
               </span>
             </div>
           </div>
@@ -197,36 +198,36 @@ const posts = (await getCollection('blog'))
           <img
             src="/doodles/coffee.png"
             alt="Orpheus with coffee doodle"
-            class="w-20 h-auto mt-4 opacity-90 float-gentle"
+            class="w-20 h-auto mt-6 opacity-90 float-gentle"
             style="--r: 4deg;"
           />
         </div>
       </div>
     </section>
 
-    <!-- ==================== PROJECTS: UPDATER-KUN BOARD ==================== -->
+    <!-- ==================== PROJECTS ==================== -->
     <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24">
       <ProjectsBoard client:load projects={projects} meta={updaterMeta} />
     </section>
 
-    <!-- ==================== INTERACTIVE STICKER PEEL STASH ==================== -->
+    <!-- ==================== STICKER PEEL ==================== -->
     <section id="stickers" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24">
       <PeelableStickerShowcase client:visible />
     </section>
 
-    <!-- ==================== BLOG: NOTEBOOK LOGS ==================== -->
+    <!-- ==================== BLOG ==================== -->
     <section id="blog" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="inline-block font-[var(--font-mono)] text-xs font-bold uppercase px-3 py-1 rounded-full border-2 border-[var(--border-ink)] bg-[var(--pastel-orange)] text-[#221d1a] dark:text-[#fff6eb] mb-3">
-            Notebook · Whenever I Write
+          <span class="sketch-pill sk-bg-orange inline-block font-[var(--font-mono)] text-xs font-bold uppercase px-3.5 py-1 text-[#221d1a] dark:text-[#fff6eb] mb-3 -rotate-1">
+            yaps / devlogs
           </span>
           <h2 class="font-[var(--font-display)] text-4xl font-extrabold leading-tight">
-            Latest Logs
+            things i wrote down
           </h2>
         </div>
-        <a href="/blog" class="key-btn px-4 py-2 bg-[var(--card)] text-[var(--ink)] text-sm self-start sm:self-auto">
-          All notes →
+        <a href="/blog" class="key-btn px-4 py-2 text-sm self-start sm:self-auto">
+          read all →
         </a>
       </div>
 
@@ -234,7 +235,7 @@ const posts = (await getCollection('blog'))
         {posts.map((post, i) => (
           <a
             href={`/blog/${post.id}`}
-            class="sketch-card-sm notebook-paper p-6 pl-6 md:pl-16 flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform"
+            class={`sketch-card-sm sk-notebook sk-var-${(i % 4) + 1} p-6 pl-6 md:pl-16 flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform`}
             style={`transform: rotate(${i % 2 === 0 ? -0.9 : 0.9}deg);`}
           >
             <div>
@@ -250,7 +251,7 @@ const posts = (await getCollection('blog'))
             </div>
             <div class="flex flex-wrap gap-1.5">
               {post.data.tags.map((t) => (
-                <span class="font-[var(--font-mono)] text-[10px] font-bold px-2 py-0.5 rounded bg-black/5 dark:bg-white/10">
+                <span class="font-[var(--font-mono)] text-[10px] font-bold px-2 py-0.5 border border-dashed border-[var(--border-subtle)]">
                   #{t}
                 </span>
               ))}
@@ -260,7 +261,7 @@ const posts = (await getCollection('blog'))
       </div>
     </section>
 
-    <!-- ==================== MAILBOX: AIRMAIL ENVELOPE ==================== -->
+    <!-- ==================== MAILBOX ==================== -->
     <section id="mailbox" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 scroll-mt-24">
       <Mailbox client:visible />
     </section>

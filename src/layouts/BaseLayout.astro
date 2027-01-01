@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title = 'Coderx — Sketchbook Desk',
-  description = '16 · India · Personal portfolio, weird projects, Updater-Kun sync board, and airmail mailbox of Coderx (@Coderx838).',
+  description = '16, India. Weird coding projects, stickers, Updater-Kun, and a tiny mailbox.',
 } = Astro.props;
 
 const gaId = import.meta.env.PUBLIC_GA_ID || '';
@@ -22,7 +22,7 @@ const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/webp" href="/stickers/logo.webp" />
+    <link rel="icon" type="image/svg+xml" href="/assets/coderx-logo.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -51,7 +51,6 @@ const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || '';
       })();
     </script>
 
-    {/* Optional Telemetry: Google Analytics 4 */}
     {gaId && (
       <>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
@@ -64,17 +63,39 @@ const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || '';
       </>
     )}
 
-    {/* Optional Telemetry: Plausible */}
     {plausibleDomain && (
       <script is:inline defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>
     )}
 
-    {/* Optional Telemetry: Umami */}
     {umamiId && umamiSrc && (
       <script is:inline defer src={umamiSrc} data-website-id={umamiId}></script>
     )}
   </head>
   <body class="min-h-screen flex flex-col">
+    <!-- Hidden SVG displacement filters for genuinely wobbly hand-drawn ink edges -->
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+      style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;"
+    >
+      <defs>
+        <filter id="rough-edge" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="rough-edge-sm" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="11" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="rough-pill" x="-6%" y="-12%" width="112%" height="124%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1000] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[var(--ink)] focus:text-[var(--paper)] focus:font-bold"
