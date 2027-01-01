@@ -1,0 +1,38 @@
+um okay so this i smy long awaited project okay that is to make my own protfolio website okay , i was delaying it because i was not sure if i have ability to make it as i want/n
+but, no i decided to create it okay starting from today (27-09-2026) i dont think so tho/ (me from future)yeh i leaved it again today back on (31 Dec 2026) so we are starting it on 1 Jan 2027 yeh./n
+
+=================================================================================================================================================
+i have already sorted all my information on the me.txt(see it) , we can use that from their.
+
+i want my website to be most unique project okay i have worked on various fasinating and complex project so didn't want to make portfolio generic okay i want it to be not forgetable.
+
+we will make full portfolio aesthetic (cuz i am big fan of aesthetics), and in rough , handdrawn yet good.
+
+==================================================================================================================================================
+
+references :
+- hackclub.com (github.com/hacklub/site)
+- full handdrawn and animated artist feel
+- https://itsketangupta.vercel.app/ 
+- https://fusering.hackclub.com/ 
+
+
+idea:
+idea really is simple i have now created and visited many sites okay, yeh and got inspired for somethings from them all 
+
+the first itiration of my own personal site V1 , will have following feature:
+
+- First, and most important A VERY great ui OF *MY* Taste. *you will know my taste after seeing references(above) material*
+- A "Updater-Kun"(named this cuz i love anime) See below. 
+  Intro to updater-kun:
+  updater-kun is main worker of website that update my project lists etc whenever i create a new repo in my github repo(with a marker) *(also existing ones with marker yeh)*
+  Runs like a cron job on regular interval.
+  will need server for this.
+  it will update the list in code by taking description, title, etc all things from readme of the repo that is marked.
+  marker can be anything like #updater-kun in tags of repo etc.
+  after updating the list in code it commits it in the repo yeh that's all.
+- A "mailbox" like chat okay from where visitors can send me messages it land directly in my inbox.
+- A telementry from where i can see how many visitor visited my site yeh just for fun (can use google telementry)
+- Can add to that hackclub site wheel thing that is very famous(i will do this later myself okay).
+- Blogs like thing where i can post to site , *if i do so tho*
+

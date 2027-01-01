@@ -1,0 +1,402 @@
+[
+  {
+    "id": "whiskerwit",
+    "name": "Whiskerwit",
+    "title": "Whisterwit - A catty chatbot",
+    "shortDescription": "A catty chatbot that works without any llm.... >\"<",
+    "summary": "This is my catty chatbot that runs on rules not a llm, no api , no bills. This chatbot runs on the data using makrov, keywords and various other methods the more data you give i...",
+    "url": "https://github.com/Coderx838/Whiskerwit",
+    "homepage": "https://coderx838.github.io/Whiskerwit/",
+    "language": "JavaScript",
+    "stars": 2,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Whiskerwit/main/image-1.png",
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-10-02T12:32:21Z"
+  },
+  {
+    "id": "dial",
+    "name": "Dial",
+    "title": "Dial",
+    "shortDescription": "A worldwide radio chat over ssh...... yeh really . Use: ssh -p 3453 2a01:4f9:3080:3192::1994",
+    "summary": "A little radio chat you ssh into. and then you can talk to anyone worldwide via your terminal yeh(but , they also need to be on the radio tho)",
+    "url": "https://github.com/Coderx838/Dial",
+    "homepage": null,
+    "language": "JavaScript",
+    "stars": 1,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Dial/main/image.png",
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-12-12T08:14:56Z"
+  },
+  {
+    "id": "skywave",
+    "name": "Skywave",
+    "title": "Skywave",
+    "shortDescription": "A global chat system made with ☆*: .｡. o(≧▽≦)o .｡.:*☆",
+    "summary": "A high-performance terminal chat client and lightweight WebSocket relay server implemented in Go. Built using Charm's Bubble Tea TUI framework and Lip Gloss styling engine.",
+    "url": "https://github.com/Coderx838/Skywave",
+    "homepage": null,
+    "language": "Go",
+    "stars": 1,
+    "archived": false,
+    "topics": [
+      "chat",
+      "golang",
+      "terminal"
+    ],
+    "tags": [
+      "chat",
+      "golang",
+      "terminal",
+      "go"
+    ],
+    "cover": null,
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-09-17T15:45:19Z"
+  },
+  {
+    "id": "website-warnly",
+    "name": "website.warnly",
+    "title": "website.warnly",
+    "shortDescription": "made with ❤️ for https://github.com/krishivjoshi219-collab/Warnly .....",
+    "summary": "made with ❤️ for https://github.com/krishivjoshi219-collab/Warnly .....",
+    "url": "https://github.com/Coderx838/website.warnly",
+    "homepage": "https://warnly.coderx32.workers.dev/",
+    "language": "TypeScript",
+    "stars": 1,
+    "archived": false,
+    "topics": [
+      "ts",
+      "warnly",
+      "website"
+    ],
+    "tags": [
+      "ts",
+      "warnly",
+      "website",
+      "typescript"
+    ],
+    "cover": null,
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-09-14T13:47:15Z"
+  },
+  {
+    "id": "fuzzer4u",
+    "name": "Fuzzer4U",
+    "title": "Fuzzer4U 🔍",
+    "shortDescription": "A dual nature web fuzzer written in python",
+    "summary": "High-Performance Web Reconnaissance & Multi-Mode Fuzzing Engine",
+    "url": "https://github.com/Coderx838/Fuzzer4U",
+    "homepage": null,
+    "language": "Python",
+    "stars": 1,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "python"
+    ],
+    "cover": null,
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-09-08T14:55:45Z"
+  },
+  {
+    "id": "gitrisk",
+    "name": "Gitrisk",
+    "title": "GitRisk 🔍",
+    "shortDescription": "Privacy-first, local-first security and repository-health scanner for Git repositories.",
+    "summary": "GitRisk is a privacy-first, local-first, offline-capable security and repository-health scanner for Git repositories, powered by the GitRisk SEI (Secret Intelligence Engine).",
+    "url": "https://github.com/Coderx838/Gitrisk",
+    "homepage": null,
+    "language": "Python",
+    "stars": 1,
+    "archived": false,
+    "topics": [
+      "cli",
+      "cybersecurity",
+      "devtools",
+      "git",
+      "privacy-first",
+      "python",
+      "sast",
+      "scanner",
+      "secrets-scanner",
+      "security",
+      "vulnerability-scanner"
+    ],
+    "tags": [
+      "cli",
+      "cybersecurity",
+      "devtools",
+      "git",
+      "privacy-first",
+      "python"
+    ],
+    "cover": null,
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-09-06T09:09:20Z"
+  },
+  {
+    "id": "handcricket",
+    "name": "HandCricket",
+    "title": "Hand Cricket",
+    "shortDescription": "A game about hands and number , but written with pencil. ＞﹏＜",
+    "summary": "(A online version of hand cricket made with pencil)",
+    "url": "https://github.com/Coderx838/HandCricket",
+    "homepage": "https://coderx838.github.io/HandCricket/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/HandCricket/master/image.png",
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-12-13T08:56:04Z"
+  },
+  {
+    "id": "keystrokes",
+    "name": "Keystrokes",
+    "title": "Keystrokes",
+    "shortDescription": "A musical instrument but its software..... idk why.",
+    "summary": "(type anything. it becomes a song.)",
+    "url": "https://github.com/Coderx838/Keystrokes",
+    "homepage": "https://coderx838.github.io/Keystrokes/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Keystrokes/main/image-1.png",
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-10-23T12:48:00Z"
+  },
+  {
+    "id": "coderos",
+    "name": "CoderOS",
+    "title": "CoderOS",
+    "shortDescription": "A web OS ... that's it.",
+    "summary": "A browser-based desktop environment for experimenting with developer tools, media, and interactive UI concepts.",
+    "url": "https://github.com/Coderx838/CoderOS",
+    "homepage": "https://coderx838.github.io/CoderOS/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [
+      "web",
+      "webos"
+    ],
+    "tags": [
+      "web",
+      "webos",
+      "javascript"
+    ],
+    "cover": null,
+    "featured": true,
+    "marked": false,
+    "updatedAt": "2026-09-19T08:00:01Z"
+  },
+  {
+    "id": "chirp",
+    "name": "Chirp",
+    "title": "Chirp",
+    "shortDescription": "Stores files in chirp",
+    "summary": "(Stores the file in sound of chirp, just exists because of chirps.)",
+    "url": "https://github.com/Coderx838/Chirp",
+    "homepage": "https://coderx838.github.io/Chirp/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Chirp/master/image.png",
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-12-21T12:52:42Z"
+  },
+  {
+    "id": "adbly",
+    "name": "adbly",
+    "title": "adbly",
+    "shortDescription": "a utility tool make as interface for adb. pretty random",
+    "summary": "a utility tool make as interface for adb. pretty random",
+    "url": "https://github.com/Coderx838/adbly",
+    "homepage": null,
+    "language": "Python",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "python"
+    ],
+    "cover": null,
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-11-30T15:07:26Z"
+  },
+  {
+    "id": "sudoku",
+    "name": "Sudoku",
+    "title": "Sudoku",
+    "shortDescription": "A app that turns data into sudoku grids.",
+    "summary": "(This app stores data into valid Sudoku games)",
+    "url": "https://github.com/Coderx838/Sudoku",
+    "homepage": "https://coderx838.github.io/Sudoku/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Sudoku/main/image.png",
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-10-31T17:08:48Z"
+  },
+  {
+    "id": "halloween",
+    "name": "Halloween",
+    "title": "Halloween : Google Mod",
+    "shortDescription": "A halloween special mod for google",
+    "summary": "(A Tampermonkey userscript that drags Google Search into a graveyard — but only when your query contains the word halloween. Search for \"cat food\" and Google acts like nothing h...",
+    "url": "https://github.com/Coderx838/Halloween",
+    "homepage": null,
+    "language": "Misc",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Halloween/main/image.png",
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-10-30T20:29:15Z"
+  },
+  {
+    "id": "user-bak",
+    "name": "User.bak",
+    "title": "User.bak",
+    "shortDescription": "A discord bot ＞﹏＜",
+    "summary": "(A self standin bot for discord that can handle your day when you are away.)",
+    "url": "https://github.com/Coderx838/User.bak",
+    "homepage": null,
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": null,
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-10-30T17:10:29Z"
+  },
+  {
+    "id": "mrrp",
+    "name": "Mrrp",
+    "title": "Mrrp - my cat language :3",
+    "shortDescription": "A cat programming language . ^o^ . made by cat lover for cat lovers",
+    "summary": "Hey! so i made a tiny programming language called Mrrp. its all about cats. it nerver yells at you and it can remember future. yeah , really.",
+    "url": "https://github.com/Coderx838/Mrrp",
+    "homepage": null,
+    "language": "Python",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "python"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Mrrp/master/image-1.png",
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-10-23T15:32:34Z"
+  },
+  {
+    "id": "gearconsole",
+    "name": "Gearconsole",
+    "title": "Gear Console",
+    "shortDescription": "Just an experiment. ( •̀ ω •́ )y",
+    "summary": "Autonomous AI control software for a Bluetooth Low Energy (BLE) remote-control vehicle.",
+    "url": "https://github.com/Coderx838/Gearconsole",
+    "homepage": null,
+    "language": "Python",
+    "stars": 0,
+    "archived": false,
+    "topics": [
+      "ble",
+      "python",
+      "rc"
+    ],
+    "tags": [
+      "ble",
+      "python",
+      "rc"
+    ],
+    "cover": null,
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-09-19T07:51:08Z"
+  },
+  {
+    "id": "crowdrunner",
+    "name": "CrowdRunner",
+    "title": "Crowd Multiplier 3D",
+    "shortDescription": "A small Three.js/WebGL game I built in 12 hours to experiment with large crowds, instancing, procedural audio, and browser performance. ᓚᘏᗢ",
+    "summary": "A 12-hour Three.js game build featuring 1,000+ runners, dynamic math gates, hazards, procedural audio, and a boss fight.",
+    "url": "https://github.com/Coderx838/CrowdRunner",
+    "homepage": null,
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": null,
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-08-30T10:38:43Z"
+  },
+  {
+    "id": "badui",
+    "name": "BadUI",
+    "title": "Lobby Free Wi-Fi (Bad ui)",
+    "shortDescription": "A website with bad ui ..",
+    "summary": "Ordinary task: sign up for free lobby wifi (yeh its very easy..)",
+    "url": "https://github.com/Coderx838/BadUI",
+    "homepage": "https://coderx838.github.io/BadUI/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": true,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/BadUI/main/screenshots/image.png",
+    "featured": false,
+    "marked": false,
+    "updatedAt": "2026-10-03T04:27:10Z"
+  }
+]

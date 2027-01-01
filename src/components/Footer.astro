@@ -1,0 +1,90 @@
+---
+import VisitorCounter from './VisitorCounter';
+import profile from '../data/profile.json';
+---
+
+<div class="relative mt-20">
+  <!-- Torn paper / rock-strata divider inspired by hackclub/stickers-v3 -->
+  <div
+    class="w-full h-20 -mb-px pointer-events-none"
+    style="background: url('/assets/edge.svg') 50% 0 / auto 100% repeat-x;"
+    aria-hidden="true"
+  ></div>
+
+  <footer
+    class="w-full pt-10 pb-12 px-6"
+    style="background: var(--footer-bg); color: var(--footer-fg);"
+  >
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <!-- Left: identity -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <img src="/doodles/waving.svg" alt="Orpheus waving" class="w-14 h-14 object-contain" />
+          <div>
+            <p class="font-[var(--font-hand)] text-2xl font-extrabold leading-none">
+              Coderx<span class="text-[var(--red)]">.</span>
+            </p>
+            <p class="font-[var(--font-mono)] text-xs opacity-70 mt-1">
+              {profile.age} · {profile.location} ({profile.timezoneLabel})
+            </p>
+          </div>
+        </div>
+        <p class="text-sm opacity-75 max-w-xs leading-relaxed">
+          Rough sketchbook corner on the internet. Built with Astro, React islands, Tailwind v4, and way too much sticker glue.
+        </p>
+      </div>
+
+      <!-- Center: links + reserved Hack Club Webring slot -->
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-[var(--font-mono)] text-xs font-bold uppercase tracking-widest opacity-60 mb-2">
+            Links
+          </h3>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-[var(--font-mono)]">
+            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--orange)] underline underline-offset-4">
+              GitHub
+            </a>
+            <a href={profile.discordUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--orange)] underline underline-offset-4">
+              Discord
+            </a>
+            <a href="/blog" class="hover:text-[var(--orange)] underline underline-offset-4">
+              Blog
+            </a>
+            <a href="/#mailbox" class="hover:text-[var(--orange)] underline underline-offset-4">
+              Mailbox
+            </a>
+          </div>
+        </div>
+
+        <!-- Hack Club Webring Slot (uncomment once your PR to hackclub/webring is merged!) -->
+        <div
+          id="webring-slot"
+          class="p-3 rounded-xl border-2 border-dashed border-white/25 bg-white/5 text-xs font-[var(--font-mono)]"
+        >
+          <p class="opacity-70">
+            Hack Club Webring slot ready — uncomment the embed in <code class="text-[var(--orange)]">Footer.astro</code> when you join!
+          </p>
+          <!--
+          <div id="webring-wrapper" class="flex items-center gap-3 mt-2">
+            <a href="https://webring.hackclub.com/" id="previousBtn" class="webring-anchor" title="Previous">‹</a>
+            <a href="https://webring.hackclub.com/" class="webring-logo" title="Hack Club Webring" aria-label="Hack Club Webring"></a>
+            <a href="https://webring.hackclub.com/" id="nextBtn" class="webring-anchor" title="Next">›</a>
+            <script src="https://webring.hackclub.com/public/embed.min.js"></script>
+          </div>
+          -->
+        </div>
+      </div>
+
+      <!-- Right: telemetry hit counter + signoff -->
+      <div class="space-y-4 md:text-right flex flex-col md:items-end">
+        <VisitorCounter client:load />
+        <p class="font-[var(--font-mono)] text-xs opacity-65">
+          started 27 Sep 2026 · back 1 Jan 2027
+        </p>
+        <p class="text-xs opacity-50">
+          &copy; {new Date().getFullYear()} Coderx ({profile.hackClubHandle}) · Sticker &amp; doodle credits to be added by owner.
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>

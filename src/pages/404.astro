@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<BaseLayout title="404 — Off the Sketchbook · Coderx">
+  <Navbar />
+  <main id="main" class="flex-1 flex flex-col items-center justify-center px-6 py-20 text-center relative overflow-hidden">
+    <div class="relative flex items-center justify-center gap-3 sm:gap-6 mb-6">
+      <img
+        src="/stickers/pathfinder-map.webp"
+        alt=""
+        class="sticker-img w-24 sm:w-32 -rotate-12 hidden sm:block"
+        data-drag="true"
+      />
+      <div class="die-cut-title flex items-center select-none text-[clamp(5.5rem,20vw,12rem)] leading-none">
+        <span class="inline-block -rotate-6 cursor-grab" data-drag="true">4</span>
+        <span class="inline-block rotate-6 translate-y-2 cursor-grab" data-drag="true">0</span>
+        <span class="inline-block -rotate-3 -translate-y-1 cursor-grab" data-drag="true">4</span>
+      </div>
+      <img
+        src="/stickers/orpheus-ghost.webp"
+        alt=""
+        class="sticker-img w-20 sm:w-28 rotate-12"
+        data-drag="true"
+      />
+    </div>
+
+    <h1 class="font-[var(--font-display)] text-3xl sm:text-4xl font-extrabold">
+      You wandered off the sketchbook page!
+    </h1>
+    <p class="text-base opacity-75 mt-2 max-w-md font-[var(--font-hand)]">
+      (you can drag the 404 stickers around while you&apos;re here, or head back to the desk.)
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3 justify-center">
+      <a href="/" class="key-btn key-btn-red px-6 py-3 text-base">
+        Back to the Desk
+      </a>
+      <a href="/#projects" class="key-btn px-6 py-3 bg-[var(--card)] text-[var(--ink)] text-base">
+        Browse Projects
+      </a>
+    </div>
+  </main>
+
+  <script is:inline>
+    // Tiny drag script inspired by hackclub/stickers-v3/404.js
+    document.querySelectorAll('[data-drag="true"]').forEach((el) => {
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, z = 10;
+      el.style.touchAction = 'none';
+      el.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        sx = e.clientX;
+        sy = e.clientY;
+        const m = el.dataset.offset ? JSON.parse(el.dataset.offset) : { x: 0, y: 0 };
+        ox = m.x;
+        oy = m.y;
+        el.style.zIndex = String(++z);
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const nx = ox + (e.clientX - sx);
+        const ny = oy + (e.clientY - sy);
+        el.dataset.offset = JSON.stringify({ x: nx, y: ny });
+        el.style.translate = `${nx}px ${ny}px`;
+      });
+      el.addEventListener('pointerup', () => (dragging = false));
+      el.addEventListener('pointercancel', () => (dragging = false));
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,15 @@
+# Dependencies & build
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.local
+
+# Local reference archive (don't commit cloned repos)
+references/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

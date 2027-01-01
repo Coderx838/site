@@ -1,0 +1,27 @@
+{
+  "handle": "Coderx",
+  "githubUsername": "Coderx838",
+  "githubUrl": "https://github.com/Coderx838",
+  "age": 16,
+  "location": "India",
+  "timezone": "Asia/Kolkata",
+  "timezoneLabel": "IST",
+  "hackClubHandle": "@Coderx",
+  "discordUserId": "1389976289921990728",
+  "discordUrl": "https://discord.com/users/1389976289921990728",
+  "hobbies": ["coding addict", "anime", "music", "hackclubbing"],
+  "tagline": "16 · India · I build weird things at odd hours — pencil games, SSH radios, cat languages, and security scanners.",
+  "statusLines": [
+    { "from": 0, "to": 5, "label": "3am debugging mode", "sticker": "/stickers/3am-laptop.webp" },
+    { "from": 5, "to": 9, "label": "probably asleep zzz", "sticker": "/stickers/3am-sleeping.webp" },
+    { "from": 9, "to": 14, "label": "school / caffeine", "sticker": "/stickers/hack-cola.webp" },
+    { "from": 14, "to": 19, "label": "tinkering on code", "sticker": "/stickers/orpheus-skateboarding-pcb.webp" },
+    { "from": 19, "to": 22, "label": "anime + music break", "sticker": "/stickers/cassette-tape.webp" },
+    { "from": 22, "to": 24, "label": "shipping weird stuff", "sticker": "/stickers/ship.webp" }
+  ],
+  "playlistUrl": "https://open.spotify.com/",
+  "playlistTitle": "Late Night Coding & OSTs",
+  "playlistSubtitle": "looping on Coderx's desk",
+  "startedDate": "2026-09-27",
+  "resumedDate": "2027-01-01"
+}

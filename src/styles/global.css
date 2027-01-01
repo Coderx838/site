@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Coderx Sketchbook Design System
+   Light mode: warm sketchbook paper (#f1e5cf / #fbf2e2, inspired by Fusering V2)
+   Dark mode:  Hack Club dark palette (#17171d / #fff6eb / #ec3750 / #ff8c37)
+   ========================================================================== */
+
+:root {
+  --paper: #f1e5cf;
+  --paper-bright: #fbf2e2;
+  --card: #fffdf7;
+  --card-hover: #fff7e6;
+  --ink: #242126;
+  --ink-soft: #4c464f;
+  --muted: rgba(36, 33, 38, 0.68);
+  --border-ink: #292929;
+  --border-subtle: rgba(41, 41, 41, 0.25);
+  --grid-dot: rgba(41, 41, 41, 0.14);
+  --grid-line: rgba(145, 118, 86, 0.14);
+
+  --red: #ec3750;
+  --red-text: #c21e39;
+  --orange: #ff8c37;
+  --pastel-blue: #a9c6d8;
+  --pastel-pink: #e8b4c4;
+  --pastel-green: #acd9a1;
+  --pastel-yellow: #f7e38c;
+  --pastel-orange: #f2ac7b;
+  --cork: #b0825d;
+  --cork-frame: #5e3f28;
+  --tape: rgba(250, 232, 162, 0.82);
+
+  --shadow-hard: 6px 6px 0px 0px rgba(36, 33, 38, 0.88);
+  --shadow-hard-sm: 4px 4px 0px 0px rgba(36, 33, 38, 0.88);
+  --shadow-hard-lg: 10px 10px 0px 0px rgba(36, 33, 38, 0.25);
+  --shadow-key-side: #1c191e;
+
+  --footer-bg: #222026;
+  --footer-fg: #fbf2e2;
+
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-hand: "Shantell Sans", "Caveat", cursive, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-clock: "Doto", "Space Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+
+html.dark {
+  /* Hack Club dark palette (from hackclub/site app/globals.css) */
+  --paper: #17171d;
+  --paper-bright: #1f1f27;
+  --card: #1f1f27;
+  --card-hover: #2a2a33;
+  --ink: #fff6eb;
+  --ink-soft: #e6dacb;
+  --muted: rgba(255, 246, 235, 0.7);
+  --border-ink: rgba(255, 246, 235, 0.28);
+  --border-subtle: rgba(255, 246, 235, 0.14);
+  --grid-dot: rgba(255, 246, 235, 0.11);
+  --grid-line: rgba(255, 246, 235, 0.05);
+
+  --red: #ec3750;
+  --red-text: #ff5c72;
+  --orange: #ff8c37;
+  --pastel-blue: #355269;
+  --pastel-pink: #663b4b;
+  --pastel-green: #2d5133;
+  --pastel-yellow: #594b1e;
+  --pastel-orange: #6c3f24;
+  --cork: #2b2320;
+  --cork-frame: #111116;
+  --tape: rgba(255, 140, 55, 0.35);
+
+  --shadow-hard: 6px 6px 0px 0px rgba(0, 0, 0, 0.78);
+  --shadow-hard-sm: 4px 4px 0px 0px rgba(0, 0, 0, 0.78);
+  --shadow-hard-lg: 10px 10px 0px 0px rgba(0, 0, 0, 0.55);
+  --shadow-key-side: #000000;
+
+  --footer-bg: #000000;
+  --footer-fg: #fff6eb;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-hand: var(--font-hand);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --font-clock: var(--font-clock);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-red: var(--red);
+  --color-orange: var(--orange);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--paper);
+  /* Subtle sketchbook dot + graph paper texture */
+  background-image:
+    radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+  background-position: 0 0, -1px -1px, -1px -1px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-ready body {
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+/* Hand-drawn subtle rough card frame */
+.sketch-card {
+  background: var(--card);
+  border: 3.5px solid var(--border-ink);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-hard);
+}
+
+.sketch-card-sm {
+  background: var(--card);
+  border: 3px solid var(--border-ink);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* Slightly imperfect hand-cut card corners */
+.wobble-box {
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+
+/* Washi / masking tape strip */
+.tape {
+  position: absolute;
+  width: 84px;
+  height: 22px;
+  background: var(--tape);
+  border: 1.5px solid rgba(41, 41, 41, 0.16);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  transform: rotate(-3deg);
+  pointer-events: none;
+  z-index: 4;
+}
+html.dark .tape {
+  border-color: rgba(255, 246, 235, 0.18);
+}
+
+/* Chunky tactile key-cap button (inspired by hackclub/stickers-v3) */
+.key-btn {
+  --key-side: var(--shadow-key-side);
+  --key-deep: 5px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  border: 3px solid var(--border-ink);
+  border-radius: 0.9rem;
+  box-shadow: 0 var(--key-deep) 0 var(--key-side);
+  transform: translateY(0);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.18s ease;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+}
+
+.key-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 calc(var(--key-deep) + 2px) 0 var(--key-side);
+}
+
+.key-btn:active {
+  transform: translateY(var(--key-deep));
+  box-shadow: 0 0 0 var(--key-side);
+  transition-duration: 60ms;
+}
+
+.key-btn-red {
+  background: var(--red);
+  color: #fff;
+  border-color: #1c191e;
+  --key-side: #8b1428;
+}
+html.dark .key-btn-red {
+  border-color: #fff6eb;
+  --key-side: #7f1023;
+}
+
+/* Die-cut sticker outline on hero headline */
+.die-cut-title {
+  font-family: var(--font-hand);
+  font-weight: 800;
+  color: var(--red);
+  -webkit-text-stroke: 0.08em #fffdf8;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 6px 0 rgba(36, 33, 38, 0.24));
+}
+html.dark .die-cut-title {
+  -webkit-text-stroke: 0.075em #fff6eb;
+  filter: drop-shadow(0 7px 0 rgba(0, 0, 0, 0.65));
+}
+
+/* Marker highlight underline */
+.marker-hl {
+  background: linear-gradient(transparent 56%, var(--pastel-yellow) 56%, var(--pastel-yellow) 94%, transparent 94%);
+  padding: 0 0.2em;
+  border-radius: 3px;
+}
+
+/* Vinyl spin for Music Widget */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.vinyl-spin {
+  animation: spin-slow 9s linear infinite;
+  animation-play-state: paused;
+}
+.music-widget:hover .vinyl-spin,
+.music-widget.is-playing .vinyl-spin {
+  animation-play-state: running;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-9px) rotate(calc(var(--r, 0deg) + 1.5deg)); }
+}
+.float-gentle {
+  animation: float-gentle 4.8s ease-in-out infinite;
+}
+
+/* Airmail diagonal stripes (inspired by hackclub/site StickerEnvelopeLink) */
+.airmail-border {
+  background: repeating-linear-gradient(
+    45deg,
+    #ec3750 0 12px,
+    #fffdf8 12px 24px,
+    #338eda 24px 36px,
+    #fffdf8 36px 48px
+  );
+}
+html.dark .airmail-border {
+  background: repeating-linear-gradient(
+    45deg,
+    #ec3750 0 12px,
+    #2a2a33 12px 24px,
+    #ff8c37 24px 36px,
+    #2a2a33 36px 48px
+  );
+}
+
+/* Stamp slap animation for Mailbox send confirmation */
+@keyframes stamp-slap {
+  0% { opacity: 0; transform: scale(2.4) rotate(-22deg); }
+  70% { opacity: 1; transform: scale(0.92) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+}
+.stamp-slap {
+  animation: stamp-slap 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Ruled notebook paper for Blog pages */
+.notebook-paper {
+  background-color: var(--card);
+  background-image:
+    linear-gradient(to right, transparent 48px, rgba(236, 55, 80, 0.32) 48px, rgba(236, 55, 80, 0.32) 50px, transparent 50px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--grid-line) 31px, var(--grid-line) 32px);
+}
+
+@media (max-width: 767px) {
+  .notebook-paper {
+    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--grid-line) 31px, var(--grid-line) 32px);
+  }
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float-gentle, .vinyl-spin, .stamp-slap { animation: none !important; }
+  .key-btn { transition: none !important; }
+}
+
+/* Smooth non-selectable stickers */
+.sticker-img {
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.24));
+}
+
+/* Corkboard subtle dot texture */
+.corkboard-surface {
+  background-color: var(--cork);
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px, 24px 24px;
+  background-position: 0 0, 8px 10px;
+}

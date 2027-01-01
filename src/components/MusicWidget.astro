@@ -1,0 +1,40 @@
+---
+import { Headphones, ExternalLink } from 'lucide-react';
+import profile from '../data/profile.json';
+---
+
+<a
+  href={profile.playlistUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="music-widget sketch-card-sm relative flex items-center gap-4 p-4 bg-[var(--pastel-blue)] text-[#1f1c20] dark:bg-[#2a2a33] dark:text-[#fff6eb] transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 max-w-[300px] w-full group"
+  style="transform: rotate(3.5deg);"
+>
+  <div class="tape -top-3 right-6" style="transform: rotate(8deg);"></div>
+
+  <!-- Spinning vinyl -->
+  <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+    <div
+      class="vinyl-spin w-16 h-16 rounded-full bg-[#18181d] border-[3px] border-[#000] flex items-center justify-center shadow-inner"
+      style="background-image: repeating-radial-gradient(circle, #18181d 0px, #18181d 4px, #292933 5px, #18181d 6px);"
+    >
+      <div class="w-6 h-6 rounded-full bg-[var(--red)] border-2 border-[#fffdf8] flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rounded-full bg-[#18181d]"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="min-w-0 flex-1">
+    <div class="flex items-center gap-1.5 font-[var(--font-mono)] text-[10px] font-bold uppercase tracking-wider opacity-70">
+      <Headphones size={12} strokeWidth={2.5} />
+      <span>now spinning</span>
+    </div>
+    <p class="font-[var(--font-display)] font-extrabold text-base leading-tight truncate mt-0.5">
+      {profile.playlistTitle}
+    </p>
+    <p class="font-[var(--font-hand)] text-xs opacity-75 truncate flex items-center gap-1">
+      {profile.playlistSubtitle}
+      <ExternalLink size={11} className="opacity-70 group-hover:translate-x-0.5 transition-transform" />
+    </p>
+  </div>
+</a>

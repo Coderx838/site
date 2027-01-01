@@ -1,0 +1,54 @@
+name: Updater-Kun Sync
+
+on:
+  schedule:
+    # Runs every 6 hours (UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      include_all:
+        description: 'Include all non-fork repos even without marker'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Updater-Kun
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Coderx838
+          UPDATER_KUN_MARKER: updater-kun
+        run: |
+          if [ "${{ github.event.inputs.include_all }}" = "true" ]; then
+            node scripts/updater-kun.mjs --include-all
+          else
+            node scripts/updater-kun.mjs
+          fi
+
+      - name: Commit & push updated project list
+        run: |
+          git config user.name "updater-kun[bot]"
+          git config user.email "updater-kun[bot]@users.noreply.github.com"
+          git add src/data/projects.json src/data/updater-meta.json
+          if git diff --cached --quiet; then
+            echo "Updater-Kun: No changes detected. Taking a nap."
+            exit 0
+          fi
+          COUNT=$(node -e "console.log(require('./src/data/projects.json').length)")
+          git commit -m "chore(updater-kun): sync ${COUNT} projects"
+          git push

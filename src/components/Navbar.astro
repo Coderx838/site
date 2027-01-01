@@ -1,0 +1,77 @@
+---
+import ThemeToggle from './ThemeToggle';
+
+interface Props {
+  active?: 'home' | 'blog';
+}
+
+const { active = 'home' } = Astro.props;
+---
+
+<header class="sticky top-0 z-40 w-full px-4 sm:px-6 pt-3">
+  <div
+    class="max-w-6xl mx-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border-[3px] border-[var(--border-ink)] bg-[var(--card)]/95 backdrop-blur-sm"
+    style="box-shadow: var(--shadow-hard-sm);"
+  >
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-2.5 group shrink-0">
+      <img
+        src="/stickers/logo.webp"
+        alt="Coderx"
+        class="w-9 h-9 object-contain sticker-img -rotate-6 group-hover:rotate-6 transition-transform"
+      />
+      <span class="font-[var(--font-hand)] font-extrabold text-xl tracking-tight leading-none">
+        Coderx<span class="text-[var(--red)]">.</span>
+      </span>
+    </a>
+
+    <!-- Nav links -->
+    <nav class="hidden md:flex items-center gap-1 font-[var(--font-mono)] text-xs font-bold">
+      <a
+        href="/#about"
+        class="px-3 py-1.5 rounded-lg hover:bg-[var(--pastel-yellow)] dark:hover:bg-[var(--card-hover)] transition-colors"
+      >
+        about
+      </a>
+      <a
+        href="/#projects"
+        class="px-3 py-1.5 rounded-lg hover:bg-[var(--pastel-green)] dark:hover:bg-[var(--card-hover)] transition-colors"
+      >
+        projects
+      </a>
+      <a
+        href="/#stickers"
+        class="px-3 py-1.5 rounded-lg hover:bg-[var(--pastel-pink)] dark:hover:bg-[var(--card-hover)] transition-colors"
+      >
+        stickers
+      </a>
+      <a
+        href="/#mailbox"
+        class="px-3 py-1.5 rounded-lg hover:bg-[var(--pastel-blue)] dark:hover:bg-[var(--card-hover)] transition-colors"
+      >
+        mailbox
+      </a>
+      <a
+        href="/blog"
+        class={`px-3 py-1.5 rounded-lg transition-colors ${
+          active === 'blog'
+            ? 'bg-[var(--red)] text-white'
+            : 'hover:bg-[var(--pastel-orange)] dark:hover:bg-[var(--card-hover)]'
+        }`}
+      >
+        blog
+      </a>
+    </nav>
+
+    <!-- Right side actions -->
+    <div class="flex items-center gap-2">
+      <a
+        href="/blog"
+        class="md:hidden px-2.5 py-1.5 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--paper-bright)] font-[var(--font-mono)] text-xs font-bold"
+      >
+        blog
+      </a>
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>
