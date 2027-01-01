@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "dial",
+    "name": "Dial",
+    "title": "Dial",
+    "shortDescription": "A worldwide radio chat over ssh...... yeh really . Use: ssh -p 3453 2a01:4f9:3080:3192::1994 .",
+    "summary": "A little radio chat you ssh into. and then you can talk to anyone worldwide via your terminal yeh(but , they also need to be on the radio tho)",
+    "url": "https://github.com/Coderx838/Dial",
+    "homepage": null,
+    "language": "JavaScript",
+    "stars": 1,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Dial/main/image.png",
+    "featured": true,
+    "marked": true,
+    "updatedAt": "2026-12-12T08:14:56Z"
+  }
+]
