@@ -1,5 +1,5 @@
 ---
-title: "finally actually making my portfolio (for real this time)"
+title: "finally actually making my site (for real this time)"
 date: 2027-01-01
 summary: "started in sep 2026, ditched it immediately, came back on jan 1 2027. also built updater-kun so i never have to update my project list by hand."
 tags: ["meta", "updater-kun"]

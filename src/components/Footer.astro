@@ -97,10 +97,33 @@ import profile from '../data/profile.json';
         <!-- Right: visitor stamp -->
         <div class="space-y-3 md:text-right flex flex-col md:items-end">
           <VisitorCounter client:load />
-          <p class="text-xs opacity-50 font-[var(--font-mono)]">
-            &copy; {new Date().getFullYear()} Coderx ({profile.hackClubHandle})
-          </p>
         </div>
+      </div>
+
+      <!-- Bottom copyright strip -->
+      <div
+        class="mt-8 pt-5 flex items-center justify-center gap-2.5"
+        style="border-top: 2px dashed rgba(255, 246, 235, 0.22);"
+      >
+        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-60 shrink-0" fill="none" aria-hidden="true">
+          <path
+            d="M12 3 C12.6 8, 13.2 10.5, 18 11 C13.4 12, 12.7 14, 12 21 C11.3 14.4, 10.4 12.3, 6 11.2 C10.6 10.3, 11.4 8, 12 3 Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <p class="font-[var(--font-hand)] text-sm sm:text-base font-bold opacity-80 -rotate-1 tracking-wide">
+          &copy; {new Date().getFullYear()} Coderx ({profile.hackClubHandle})
+        </p>
+        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-60 shrink-0 -scale-x-100" fill="none" aria-hidden="true">
+          <path
+            d="M12 3 C12.6 8, 13.2 10.5, 18 11 C13.4 12, 12.7 14, 12 21 C11.3 14.4, 10.4 12.3, 6 11.2 C10.6 10.3, 11.4 8, 12 3 Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
       </div>
     </div>
   </footer>
