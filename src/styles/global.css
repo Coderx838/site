@@ -484,8 +484,3 @@ html.dark .airmail-border::before {
   background-size: 16px 16px, 24px 24px;
   background-position: 0 0, 8px 10px;
 }
-
-/* Rough pencil stroke SVG helper */
-.pencil-stroke {
-  filter: url(#rough-pill);
-}
