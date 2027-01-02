@@ -1,5 +1,25 @@
 [
   {
+    "id": "whiskerwit",
+    "name": "Whiskerwit",
+    "title": "Whisterwit - A catty chatbot",
+    "shortDescription": "A catty chatbot that works without any llm.... >\"<",
+    "summary": "This is my catty chatbot that runs on rules not a llm, no api , no bills. This chatbot runs on the data using makrov, keywords and various other methods the more data you give i...",
+    "url": "https://github.com/Coderx838/Whiskerwit",
+    "homepage": "https://coderx838.github.io/Whiskerwit/",
+    "language": "JavaScript",
+    "stars": 2,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Whiskerwit/main/image-1.png",
+    "featured": true,
+    "marked": true,
+    "updatedAt": "2026-10-02T12:32:21Z"
+  },
+  {
     "id": "dial",
     "name": "Dial",
     "title": "Dial",
@@ -18,5 +38,85 @@
     "featured": true,
     "marked": true,
     "updatedAt": "2026-12-12T08:14:56Z"
+  },
+  {
+    "id": "handcricket",
+    "name": "HandCricket",
+    "title": "Hand Cricket",
+    "shortDescription": "A game about hands and number , but written with pencil. ＞﹏＜",
+    "summary": "(A online version of hand cricket made with pencil)",
+    "url": "https://github.com/Coderx838/HandCricket",
+    "homepage": "https://coderx838.github.io/HandCricket/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/HandCricket/master/image.png",
+    "featured": true,
+    "marked": true,
+    "updatedAt": "2026-12-13T08:56:04Z"
+  },
+  {
+    "id": "mrrp",
+    "name": "Mrrp",
+    "title": "Mrrp - my cat language :3",
+    "shortDescription": "A cat programming language . ^o^ . made by cat lover for cat lovers",
+    "summary": "Hey! so i made a tiny programming language called Mrrp. its all about cats. it nerver yells at you and it can remember future. yeah , really.",
+    "url": "https://github.com/Coderx838/Mrrp",
+    "homepage": null,
+    "language": "Python",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "python"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Mrrp/main/image-1.png",
+    "featured": false,
+    "marked": true,
+    "updatedAt": "2027-01-02T10:27:46Z"
+  },
+  {
+    "id": "chirp",
+    "name": "Chirp",
+    "title": "Chirp",
+    "shortDescription": "Stores files in chirp",
+    "summary": "(Stores the file in sound of chirp, just exists because of chirps.)",
+    "url": "https://github.com/Coderx838/Chirp",
+    "homepage": "https://coderx838.github.io/Chirp/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Chirp/master/image.png",
+    "featured": false,
+    "marked": true,
+    "updatedAt": "2026-12-21T12:52:42Z"
+  },
+  {
+    "id": "sudoku",
+    "name": "Sudoku",
+    "title": "Sudoku",
+    "shortDescription": "A app that turns data into sudoku grids.",
+    "summary": "(This app stores data into valid Sudoku games)",
+    "url": "https://github.com/Coderx838/Sudoku",
+    "homepage": "https://coderx838.github.io/Sudoku/",
+    "language": "JavaScript",
+    "stars": 0,
+    "archived": false,
+    "topics": [],
+    "tags": [
+      "javascript"
+    ],
+    "cover": "https://raw.githubusercontent.com/Coderx838/Sudoku/main/image.png",
+    "featured": false,
+    "marked": true,
+    "updatedAt": "2026-10-31T17:08:48Z"
   }
 ]
